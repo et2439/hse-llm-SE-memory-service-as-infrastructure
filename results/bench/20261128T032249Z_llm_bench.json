@@ -1,0 +1,83 @@
+{
+  "started_at": "2026-11-28T03:22:49.966378+00:00",
+  "model": "Qwen/Qwen2.5-3B-Instruct-AWQ",
+  "vllm": "0.34.0",
+  "max_tokens": 128,
+  "levels": [
+    {
+      "concurrency": 1,
+      "requests": 48,
+      "wall_s": 52.07,
+      "throughput_req_s": 0.922,
+      "output_tok_s": 83.9,
+      "prompt_tok_s": 657.8,
+      "ttft_p50_s": 0.0773,
+      "ttft_p95_s": 0.0949,
+      "e2e_p50_s": 1.0653,
+      "e2e_p95_s": 1.4094,
+      "itl_p50_ms": 11.2,
+      "mean_prompt_tokens": 713.6,
+      "mean_output_tokens": 91.0
+    },
+    {
+      "concurrency": 4,
+      "requests": 48,
+      "wall_s": 14.043,
+      "throughput_req_s": 3.418,
+      "output_tok_s": 311.1,
+      "prompt_tok_s": 2438.9,
+      "ttft_p50_s": 0.0587,
+      "ttft_p95_s": 0.0982,
+      "e2e_p50_s": 1.1111,
+      "e2e_p95_s": 1.5019,
+      "itl_p50_ms": 11.9,
+      "mean_prompt_tokens": 713.6,
+      "mean_output_tokens": 91.0
+    },
+    {
+      "concurrency": 8,
+      "requests": 48,
+      "wall_s": 8.096,
+      "throughput_req_s": 5.929,
+      "output_tok_s": 539.6,
+      "prompt_tok_s": 4230.5,
+      "ttft_p50_s": 0.0857,
+      "ttft_p95_s": 0.1644,
+      "e2e_p50_s": 1.2371,
+      "e2e_p95_s": 1.6434,
+      "itl_p50_ms": 13.1,
+      "mean_prompt_tokens": 713.6,
+      "mean_output_tokens": 91.0
+    },
+    {
+      "concurrency": 16,
+      "requests": 48,
+      "wall_s": 5.072,
+      "throughput_req_s": 9.463,
+      "output_tok_s": 861.4,
+      "prompt_tok_s": 6752.6,
+      "ttft_p50_s": 0.1193,
+      "ttft_p95_s": 0.2796,
+      "e2e_p50_s": 1.4799,
+      "e2e_p95_s": 2.1017,
+      "itl_p50_ms": 15.3,
+      "mean_prompt_tokens": 713.6,
+      "mean_output_tokens": 91.0
+    },
+    {
+      "concurrency": 32,
+      "requests": 48,
+      "wall_s": 3.683,
+      "throughput_req_s": 13.035,
+      "output_tok_s": 1186.4,
+      "prompt_tok_s": 9301.0,
+      "ttft_p50_s": 0.2575,
+      "ttft_p95_s": 0.4565,
+      "e2e_p50_s": 1.9214,
+      "e2e_p95_s": 2.7385,
+      "itl_p50_ms": 18.8,
+      "mean_prompt_tokens": 713.6,
+      "mean_output_tokens": 91.0
+    }
+  ]
+}

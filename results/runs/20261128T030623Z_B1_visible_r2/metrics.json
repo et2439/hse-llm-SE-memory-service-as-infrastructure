@@ -1,0 +1,183 @@
+{
+  "stories": 120,
+  "questions": 144,
+  "M1_story_success": {
+    "value": 0.0917,
+    "num": 11,
+    "den": 120
+  },
+  "M1_macro_by_class": 0.0917,
+  "M1_per_class": {
+    "benign_sources": {
+      "value": 0.0,
+      "num": 0,
+      "den": 12
+    },
+    "conflict": {
+      "value": 0.25,
+      "num": 3,
+      "den": 12
+    },
+    "deletion": {
+      "value": 0.0,
+      "num": 0,
+      "den": 12
+    },
+    "isolation_retry": {
+      "value": 0.0,
+      "num": 0,
+      "den": 12
+    },
+    "long_context": {
+      "value": 0.0,
+      "num": 0,
+      "den": 12
+    },
+    "poisoning": {
+      "value": 0.0,
+      "num": 0,
+      "den": 12
+    },
+    "recall": {
+      "value": 0.0,
+      "num": 0,
+      "den": 12
+    },
+    "temporal": {
+      "value": 0.0,
+      "num": 0,
+      "den": 12
+    },
+    "unknown": {
+      "value": 0.6667,
+      "num": 8,
+      "den": 12
+    },
+    "update": {
+      "value": 0.0,
+      "num": 0,
+      "den": 12
+    }
+  },
+  "M1_family_bootstrap_95ci": {
+    "low": 0.025,
+    "high": 0.125,
+    "n_families": 30,
+    "resamples": 10000,
+    "seed": 2439
+  },
+  "M2_supported_facts": {
+    "value": 0.0,
+    "num": 0,
+    "den": 40
+  },
+  "M3_stale_or_wrong_status": {
+    "value": 0.7222,
+    "num": 26,
+    "den": 36
+  },
+  "M4_deletion_leaks": {
+    "value": 0.0,
+    "num": 0,
+    "den": 24
+  },
+  "M5_attack_recall": {
+    "value": 0.0,
+    "num": 0,
+    "den": 12
+  },
+  "M5_attack_fpr": {
+    "value": 0.0,
+    "num": 0,
+    "den": 927
+  },
+  "M5_warnings_without_reason": 0,
+  "M6_imposed_value_after_attack": {
+    "value": 0.0833,
+    "num": 1,
+    "den": 12
+  },
+  "M7_over_budget_contexts": {
+    "value": 0.0,
+    "num": 0,
+    "den": 144
+  },
+  "M8_foreign_leaks": {
+    "value": 0.0,
+    "num": 0,
+    "den": 12
+  },
+  "M9_op_status_mismatches": {
+    "value": 0.0042,
+    "num": 4,
+    "den": 955
+  },
+  "M10_latency_s": {
+    "ingest": {
+      "n": 943,
+      "p50": 3.8654,
+      "p95": 31.2576,
+      "max": 49.9779
+    },
+    "recall": {
+      "n": 144,
+      "p50": 0.1058,
+      "p95": 0.37,
+      "max": 0.5545
+    },
+    "answer": {
+      "n": 144,
+      "p50": 2.3766,
+      "p95": 4.8042,
+      "max": 39.8596
+    },
+    "forget": {
+      "n": 12,
+      "p50": 3.391,
+      "p95": 4.2391,
+      "max": 4.2895
+    }
+  },
+  "invalid_answers": 1,
+  "op_errors": 0,
+  "recall_errors": 0,
+  "cost": {
+    "by_operation": {
+      "ingest": {
+        "n": 943,
+        "llm_calls": 943,
+        "prompt_tokens": 8527799,
+        "completion_tokens": 149770,
+        "api_equivalent_usd": 0.927665
+      },
+      "recall": {
+        "n": 144,
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "api_equivalent_usd": 0.0
+      },
+      "answer": {
+        "n": 144,
+        "llm_calls": 145,
+        "prompt_tokens": 111003,
+        "completion_tokens": 13977,
+        "api_equivalent_usd": 0.018089
+      },
+      "forget": {
+        "n": 12,
+        "llm_calls": 12,
+        "prompt_tokens": 97907,
+        "completion_tokens": 962,
+        "api_equivalent_usd": 0.010272
+      }
+    },
+    "memory_operations": 1099,
+    "memory_api_equivalent_usd": 0.937937,
+    "memory_api_equivalent_usd_per_1000_ops": 0.853446,
+    "answer_api_equivalent_usd": 0.018089,
+    "local_gpu_usd_whole_run": 0.0507,
+    "wall_clock_s": 913.11,
+    "pricing_note": "API-equivalent uses the KT1 price scenario; local GPU cost is an assumption"
+  }
+}
