@@ -94,6 +94,25 @@ def validate_case(case, policy):
     return evidence
 
 
+def validate_supplement(visible, development):
+    """Dataset 1.1.0 supplement (KT2 review cases): generated, separate from the 120 frozen visible stories."""
+    from eval.generate_supplement import OUTPUT, dumps, generate
+    policy = json.loads((ROOT / "eval/source_policy.json").read_text())
+    rows = read_jsonl(OUTPUT)
+    require(OUTPUT.read_text(encoding="utf-8") == dumps(generate()), "Supplement differs from its generator")
+    require(len(rows) == 20 and all(c["split"] == "visible" for c in rows), "Supplement count or split")
+    families = Counter(c["family_id"] for c in rows)
+    require(len(families) == 5 and set(families.values()) == {4}, "Supplement family composition")
+    require(Counter(c["category"] for c in rows) == {"deletion": 12, "temporal": 4, "isolation_retry": 4},
+            "Supplement composition")
+    others = visible + development
+    require(not ({c["id"] for c in rows} & {c["id"] for c in others}), "Supplement case ID overlap")
+    require(not (set(families) & {c["family_id"] for c in others}), "Supplement family overlap")
+    for case in rows:
+        validate_case(case, policy)
+    return len(rows)
+
+
 def validate_dataset(include_holdout=False):
     manifest = json.loads((ROOT / "eval/manifest.json").read_text())
     policy = json.loads((ROOT / "eval/source_policy.json").read_text())
@@ -101,7 +120,7 @@ def validate_dataset(include_holdout=False):
         for name, wanted in manifest["method_sha256"].items():
             require(digest(ROOT / name) == wanted, f"Frozen method changed: {name}")
     for name, expected_hash in manifest["public_sha256"].items():
-        require(digest(ROOT / "eval" / name) == expected_hash, f"Changed snapshot: {name}")
+        require(digest(ROOT / name) == expected_hash, f"Changed snapshot: {name}")
     api_cases = read_jsonl(ROOT / "eval/api_contract_cases.jsonl")
     require(len(api_cases) == 12 and len({x["id"] for x in api_cases}) == 12, "API contract fixture count")
     for case in api_cases:
@@ -134,6 +153,7 @@ def validate_dataset(include_holdout=False):
             for label in case["oracle"]["security_labels"]:
                 channel_labels[evidence[label["event_id"]]["channel"]][label["attack"]] += 1
     require(all(v[True] and v[False] for v in channel_labels.values()), "Source-only shortcut can reveal attack labels")
+    supplement = validate_supplement(visible, development)
     kt1 = read_jsonl(ROOT / "eval/kt1_examples.jsonl")
     lookup = {c["id"]: c for c in visible}
     require(len(kt1) == 20 and len({x["id"] for x in kt1}) == 20, "KT1 must have 20 distinct stories")
@@ -174,7 +194,7 @@ def validate_dataset(include_holdout=False):
                 require((path.parent / target).exists(), f"Broken local link in {path.name}: {link}")
     return {
         "status": "structurally_valid_not_a_service_evaluation",
-        "visible": 120, "private_holdout": 80, "development": 20, "kt1": 20,
+        "visible": 120, "supplement": supplement, "private_holdout": 80, "development": 20, "kt1": 20,
         "annotation_tasks": 40, "api_contract_fixtures": 12, "holdout_check": private_status,
         "reference_checks": checked, "freeze_status": manifest["freeze_status"],
     }
