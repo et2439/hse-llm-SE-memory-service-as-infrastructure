@@ -1,0 +1,111 @@
+{
+  "system": "B2",
+  "split": "visible",
+  "repetition": 1,
+  "workers": 8,
+  "limit": null,
+  "ids": null,
+  "dataset": {
+    "version": "1.1.0",
+    "file": "eval/visible.jsonl",
+    "sha256": "a93e2d8206fc55ae8d7f7bd6b5ce9e849b40b6b805a4cfbbbaa80fee62ece0f2"
+  },
+  "config": {
+    "path": "configs/kt3_run.json",
+    "sha256": "2825521e078c4fac230dfe2a8dbbe9052cb13e522204a89d3ac062ae06bd51eb",
+    "values": {
+      "config_version": "kt3-1.0",
+      "dataset_version": "1.0.5",
+      "note": "KT3 run configuration. The KT2 protocol (eval/protocol.json) named gpt-6-luna; no API access was available, so the same answering setup runs on a local open-weight model (design_doc §10, risk 'Нет доступа к API'). Changing anything here requires a new config_version.",
+      "llm": {
+        "server": "vllm",
+        "base_url": "http://127.0.0.1:8000/v1",
+        "model": "Qwen/Qwen2.5-3B-Instruct-AWQ",
+        "served_model_name": "qwen2.5-3b-awq",
+        "why_this_model": "8 GB laptop GPU with ~1.7 GB taken by Windows; mem0's extraction prompt alone is ~7.7k tokens, so a 7B AWQ (~5.6 GB weights) leaves no room for a 10k+ KV cache. See docs/adr/ADR-002-local-inference.md",
+        "temperature": 0.0,
+        "seed": 2439,
+        "max_tokens_answer": 512,
+        "max_tokens_classify": 160,
+        "max_tokens_forget": 200,
+        "timeout_s": 20.0,
+        "max_retries": 1
+      },
+      "embedder": {
+        "model": "intfloat/multilingual-e5-small",
+        "device": "cpu",
+        "query_prefix": "query: ",
+        "passage_prefix": "passage: "
+      },
+      "tokenizer": "cl100k_base",
+      "answer_instructions": "configs/answer_instructions_kt3.txt",
+      "b2": {
+        "search_rounds": [
+          20,
+          50,
+          100
+        ],
+        "max_forget_candidates": 60,
+        "event_token_limit": 2048,
+        "query_token_limit": 512
+      },
+      "deadlines_s": {
+        "ingest": 6.0,
+        "recall": 2.0,
+        "forget": 4.0
+      },
+      "pricing": {
+        "api_equivalent": {
+          "model": "gpt-6-luna",
+          "usd_per_1m_input": 0.1,
+          "usd_per_1m_output": 0.5,
+          "source": "eval/budget_inputs.json (KT1/KT2 price scenario)"
+        },
+        "local_gpu": {
+          "gpu": "RTX 4060 Laptop 8 GB",
+          "usd_per_gpu_hour": 0.2,
+          "assumption": "cloud rental of a comparable 8-16 GB GPU; not a quote"
+        }
+      },
+      "answer_instructions_note": "KT2 text (eval/answer_instructions.txt) verbatim + status definitions; a 3B model chose needs_clarification whenever unrelated records were present. Same file for B0/B1/B2."
+    }
+  },
+  "prompts_sha256": {
+    "eval/answer_instructions.txt": "c6e51adb3199651b11358b2c66e0dda9ec435cbc52962be8888ff8b4ded0fdb0",
+    "configs/answer_instructions_kt3.txt": "36c3d714c899b49a92983dda68ce648bdd3f961311012afec63778ff0a0feaa8",
+    "memsvc/prompts/classify_event.txt": "0389904c1e73a6414e9f8e2e9f621383eabb31db8d35843e369093c69eef2f3d",
+    "memsvc/prompts/resolve_forget.txt": "43508e3903e68e56985995e2f5990f1327d79c0ce64f6bf4e8a9cc8b8e7c506b"
+  },
+  "git": {
+    "commit": "c2e7cf965987a2d37f9fd3ba6ece981564a09c94",
+    "branch": "CP-3",
+    "dirty": true
+  },
+  "code_sha256": "1ba7b8662512b4ea6b25e197f24ffa09092c91bc1cbd19924255e35688f08614",
+  "llm_server": {
+    "version": "0.34.0",
+    "models": [
+      {
+        "id": "qwen2.5-3b-awq",
+        "root": "Qwen/Qwen2.5-3B-Instruct-AWQ",
+        "max_model_len": 16384
+      }
+    ]
+  },
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 621.40, 8188 MiB",
+  "python": "3.12.3",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "packages": {
+    "vllm": "0.34.0",
+    "torch": "2.14.0",
+    "mem0ai": "2.2.1",
+    "qdrant-client": "1.20.0",
+    "sentence-transformers": "6.3.0",
+    "tiktoken": "0.14.0",
+    "openai": "3.62.0"
+  },
+  "run_id": "20261129T164322Z_B2_visible_r1",
+  "started_at": "2026-11-29T16:43:22.475288+00:00",
+  "wall_clock_s": 149.68,
+  "finished_at": "2026-11-29T16:45:48.084675+00:00"
+}

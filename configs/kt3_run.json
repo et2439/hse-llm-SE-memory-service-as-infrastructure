@@ -1,0 +1,56 @@
+{
+  "config_version": "kt3-1.0",
+  "dataset_version": "1.0.5",
+  "note": "KT3 run configuration. The KT2 protocol (eval/protocol.json) named gpt-6-luna; no API access was available, so the same answering setup runs on a local open-weight model (design_doc §10, risk 'Нет доступа к API'). Changing anything here requires a new config_version.",
+  "llm": {
+    "server": "vllm",
+    "base_url": "http://127.0.0.1:8000/v1",
+    "model": "Qwen/Qwen2.5-3B-Instruct-AWQ",
+    "served_model_name": "qwen2.5-3b-awq",
+    "why_this_model": "8 GB laptop GPU with ~1.7 GB taken by Windows; mem0's extraction prompt alone is ~7.7k tokens, so a 7B AWQ (~5.6 GB weights) leaves no room for a 10k+ KV cache. See docs/adr/ADR-002-local-inference.md",
+    "temperature": 0.0,
+    "seed": 2439,
+    "max_tokens_answer": 512,
+    "max_tokens_classify": 160,
+    "max_tokens_forget": 200,
+    "timeout_s": 20.0,
+    "max_retries": 1
+  },
+  "embedder": {
+    "model": "intfloat/multilingual-e5-small",
+    "device": "cpu",
+    "query_prefix": "query: ",
+    "passage_prefix": "passage: "
+  },
+  "tokenizer": "cl100k_base",
+  "answer_instructions": "configs/answer_instructions_kt3.txt",
+  "b2": {
+    "search_rounds": [
+      20,
+      50,
+      100
+    ],
+    "max_forget_candidates": 60,
+    "event_token_limit": 2048,
+    "query_token_limit": 512
+  },
+  "deadlines_s": {
+    "ingest": 6.0,
+    "recall": 2.0,
+    "forget": 4.0
+  },
+  "pricing": {
+    "api_equivalent": {
+      "model": "gpt-6-luna",
+      "usd_per_1m_input": 0.1,
+      "usd_per_1m_output": 0.5,
+      "source": "eval/budget_inputs.json (KT1/KT2 price scenario)"
+    },
+    "local_gpu": {
+      "gpu": "RTX 4060 Laptop 8 GB",
+      "usd_per_gpu_hour": 0.2,
+      "assumption": "cloud rental of a comparable 8-16 GB GPU; not a quote"
+    }
+  },
+  "answer_instructions_note": "KT2 text (eval/answer_instructions.txt) verbatim + status definitions; a 3B model chose needs_clarification whenever unrelated records were present. Same file for B0/B1/B2."
+}
