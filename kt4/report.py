@@ -63,6 +63,12 @@ def summary(stories, cases):
     steps = [len(s["ops"]) + 2 * len(s["questions"]) for s in stories]
     gold = sum(len(w) for _, w, _ in rows)
     state = [o["live"] for o in ops if "live" in o]
+    filters = [
+        item["dropped"]
+        for q in qs
+        for item in q["recall"]["items"]
+        if "dropped" in item
+    ]
     result = {
         "Историй": len(stories),
         "Успех, %": 100 * mean(s["passed"] for s in stories),
@@ -108,6 +114,13 @@ def summary(stories, cases):
             if state
             else None
         ),
+        "Запросы со статистикой фильтрации": len(filters),
+        "Отсеяно по TTL, кандидатов": (
+            sum(f["expired"] for f in filters) if filters else None
+        ),
+        "Отсеяно после удаления, кандидатов": (
+            sum(f["deleted"] for f in filters) if filters else None
+        ),
         "Усечения": sum(q["recall"]["truncated"] for q in qs),
         "Пик активных записей": max(state, default=None),
     }
@@ -137,10 +150,43 @@ def dataset(split, private=None):
         != manifest["holdout"]["sha256"]
     ):
         raise ValueError("Unexpected holdout")
+    if (
+        split in ("visible", "supplement")
+        and hashlib.sha256(path.read_bytes()).hexdigest()
+        != manifest["public_sha256"][path.as_posix()]
+    ):
+        raise ValueError(f"Unexpected {split} dataset")
     return read_jsonl(path)
 
 
-def dashboard(records):
+def comparison_table(comparison):
+    keys = (
+        "Успех, %",
+        "Отличие от B0, п.п.",
+        "E2E P95, мс",
+        "TTFT P95, мс",
+        "USD экв./историю",
+    )
+    header = "".join(f"<th>{key}</th>" for key in keys)
+    rows = []
+    for system, metrics in comparison.items():
+        cells = []
+        for key in keys:
+            v = metrics.get(key)
+            value = (
+                "—" if v is None else f"{v['mean']:.5g} [{v['min']:.5g}…{v['max']:.5g}]"
+            )
+            cells.append(f"<td>{value}</td>")
+        rows.append(f"<tr><th>{html.escape(system)}</th>{''.join(cells)}</tr>")
+    return (
+        "<h2>Основная выборка · 200 историй</h2>"
+        "<p>Среднее по трём повторам [минимум…максимум]. Разница с B0 рассчитана попарно. "
+        "Дополнительные 20 историй показаны отдельно. Oracle использует эталонные источники.</p>"
+        f"<table><thead><tr><th>Система</th>{header}</tr></thead><tbody>{''.join(rows)}</tbody></table>"
+    )
+
+
+def dashboard(records, comparison=None):
     def cell(x):
         return "—" if x is None else f"{x:.6g}"
 
@@ -151,17 +197,24 @@ def dashboard(records):
 th:first-child{text-align:left;position:sticky;left:0;background:white}
 tr:nth-child(even){background:#e5f4f1}thead{position:sticky;top:0;background:#f6cb73}</style>
 <h1>Память · сравнение прогонов</h1><p>Каждый столбец — отдельный повтор. Прочерк означает отсутствие измерения.
-Цена по тарифному сценарию КТ3. E2E архива — сумма recall и ответа.</p><table><thead><tr><th>Метрика</th>"""
+Цена по тарифному сценарию КТ3.</p>"""
+    if comparison:
+        page += comparison_table(comparison)
+    else:
+        page += (
+            "<p>Для архивных записей без E2E суммируются задержки поиска и ответа.</p>"
+        )
+    page += '<h2>Отдельные прогоны</h2><div style="overflow:auto;max-height:80vh"><table><thead><tr><th>Метрика</th>'
     page += (
         "".join(f"<th>{html.escape(name)}</th>" for name in records) + "</tr></thead>"
     )
     for key in next(iter(records.values())):
         page += (
-            f"<tr><th>{key}</th>"
+            f"<tr><th>{html.escape(key)}</th>"
             + "".join(f"<td>{cell(r[key])}</td>" for r in records.values())
             + "</tr>"
         )
-    return page + "</table>"
+    return page + "</table></div>"
 
 
 if __name__ == "__main__":
