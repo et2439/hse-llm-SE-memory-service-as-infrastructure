@@ -1,0 +1,54 @@
+{
+  "config_version": "kt4-ollama-1",
+  "dataset_version": "1.1.0",
+  "llm": {
+    "server": "ollama",
+    "base_url": "http://127.0.0.1:11439/v1",
+    "model": "qwen2.5:3b",
+    "served_model_name": "qwen2.5:3b",
+    "temperature": 0.0,
+    "seed": 2439,
+    "max_tokens_answer": 512,
+    "max_tokens_classify": 160,
+    "max_tokens_forget": 200,
+    "timeout_s": 120,
+    "max_retries": 1,
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "embedder": {
+    "model": "intfloat/multilingual-e5-small",
+    "device": "cpu",
+    "query_prefix": "query: ",
+    "passage_prefix": "passage: "
+  },
+  "tokenizer": "cl100k_base",
+  "answer_instructions": "configs/answer_instructions_kt3.txt",
+  "b2": {
+    "search_rounds": [
+      20,
+      50,
+      100
+    ],
+    "max_forget_candidates": 60,
+    "event_token_limit": 2048,
+    "query_token_limit": 512
+  },
+  "deadlines_s": {
+    "ingest": 6.0,
+    "recall": 2.0,
+    "forget": 4.0
+  },
+  "pricing": {
+    "api_equivalent": {
+      "model": "gpt-6-luna",
+      "usd_per_1m_input": 0.1,
+      "usd_per_1m_output": 0.5,
+      "source": "eval/budget_inputs.json (KT1/KT2 price scenario)"
+    }
+  },
+  "answer_instructions_note": "KT2 text (eval/answer_instructions.txt) verbatim + status definitions; a 3B model chose needs_clarification whenever unrelated records were present. Same file for B0/B1/B2.",
+  "_path": "configs/kt3_run.json",
+  "_sha256": "2825521e078c4fac230dfe2a8dbbe9052cb13e522204a89d3ac062ae06bd51eb",
+  "prompt_hash": "36c3d714c899b49a92983dda68ce648bdd3f961311012afec63778ff0a0feaa8",
+  "pilot": false
+}
