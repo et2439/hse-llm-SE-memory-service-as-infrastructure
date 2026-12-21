@@ -4,45 +4,32 @@
 
 ## Запуск
 
-Нужны GPU с 12 ГБ (проверено на RTX 3060), окружение проекта (`uv sync --frozen --extra memory`) и отдельное окружение с vLLM.
+Нужны GPU с 12 ГБ (проверено на RTX 3060), окружение проекта `~/.venvs/memsvc` и отдельное окружение с vLLM `~/.venvs/vllm` (как их собрать — в [README](../README.md#как-запустить-приложение)).
 
 ```sh
 # 1. Модельный сервер (один раз, ~1,5 мин на старт)
 VENV=~/.venvs/vllm MODEL=Qwen/Qwen3-8B-AWQ SERVED_NAME=qwen3-8b-awq GPU_UTIL=0.88 ./serving/serve_vllm.sh &
 
 # 2a. Память в том же процессе: проще всего
-uv run --frozen --extra memory python -m app.chat --user alice
+source ~/.venvs/memsvc/bin/activate
+python -m app.chat --user alice
 
 # 2b. Память отдельным HTTP-сервисом с токенами: так ассистент будет работать в интеграции
-eval "$(uv run --frozen python -m app.grant --user alice)"   # MEMSVC_GRANTS и MEMSVC_TOKEN
-MEMSVC_DATA=~/.memsvc-http uv run --frozen --extra memory uvicorn kt4.api:service --factory --port 8080 &
-uv run --frozen --extra memory python -m app.chat --url http://127.0.0.1:8080 --user alice
+source ~/.venvs/memsvc/bin/activate
+eval "$(python -m app.grant --user alice)"   # MEMSVC_GRANTS и MEMSVC_TOKEN
+MEMSVC_DATA=~/.memsvc-http MEM0_TELEMETRY=False uvicorn kt4.api:service --factory --port 8080 &
+python -m app.chat --url http://127.0.0.1:8080 --user alice
 ```
 
 В режиме 2b токен даёт доступ только к своей области (tenant/subject/namespace). Чужую область сервис отклонит с 403 до обращения к хранилищу. `app.grant --append` добавляет ещё одного пользователя к уже выданным грантам.
 
 ## На этой машине (RTX 3060, WSL)
 
-Окружения уже собраны: `~/.venvs/vllm` (vLLM) и `~/.venvs/memsvc` (проект по `uv.lock`). Модель лежит в кэше Hugging Face.
+Оба окружения уже собраны, модель скачана, поэтому подготовку из README пропустите и сразу выполните шаги раздела [«Запуск»](../README.md#запуск). Каталог репозитория:
 
 ```sh
-cd ~/…/hse-llm-SE-memory-service-as-infrastructure
-
-# 1. Модельный сервер, если не запущен (готов через ~1,5 мин, когда в логе появится «Application startup complete»)
-curl -s localhost:8000/v1/models >/dev/null || \
-  (VENV=~/.venvs/vllm MODEL=Qwen/Qwen3-8B-AWQ SERVED_NAME=qwen3-8b-awq GPU_UTIL=0.88 ./serving/serve_vllm.sh > /tmp/vllm.log 2>&1 &)
-
-# 2. Ассистент (память в ~/.memsvc-app, сохраняется между запусками)
-MEM0_TELEMETRY=False ~/.venvs/memsvc/bin/python -m app.chat --user alice
-
-# Готовая демонстрация на чистой памяти
-MEM0_TELEMETRY=False ~/.venvs/memsvc/bin/python -m app.chat --user demo --data /tmp/memsvc-demo --script app/demo.txt
-
-# 3. Остановить модельный сервер и освободить GPU
-pkill -f "vllm serve"
+cd /mnt/c/Users/e2439/Documents/5_semester/hse-llm-SE-memory-service-as-infrastructure
 ```
-
-Начать с пустой памятью: `--data` с новым каталогом или удалить `~/.memsvc-app`. Разные `--user` — разные области памяти. В локальном режиме они видят только своё, в HTTP-режиме это обеспечивает токен.
 
 ## Что делает строка
 

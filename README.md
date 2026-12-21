@@ -6,31 +6,66 @@
 
 Консольный ассистент с памятью работает целиком локально: модель обслуживает vLLM на своей GPU, память хранится в SQLite и Qdrant на диске. Внешних API нет. Подробности, HTTP-режим с токенами и пример диалога — в [app/README.md](app/README.md).
 
-**Что нужно:** GPU NVIDIA от 12 ГБ (проверено на RTX 3060 под WSL2), Python 3.12, [uv](https://docs.astral.sh/uv/).
+**Что нужно:** видеокарта NVIDIA с памятью от 12 ГБ (проверено на RTX 3060 под WSL2) и Python 3.12. Все команды выполняются из корня репозитория.
 
-**Один раз: окружения и модель**
+### Подготовка (один раз)
+
+1. Создать окружение для модельного сервера и поставить в него vLLM и uv:
+
+   ```sh
+   python3 -m venv ~/.venvs/vllm
+   ~/.venvs/vllm/bin/pip install vllm uv
+   ```
+
+2. Создать окружение проекта. Версии пакетов берутся из `uv.lock`, те же, что в прогонах:
+
+   ```sh
+   UV_PROJECT_ENVIRONMENT=~/.venvs/memsvc ~/.venvs/vllm/bin/uv sync --frozen --extra memory
+   ```
+
+Модель `Qwen/Qwen3-8B-AWQ` (около 6 ГБ) скачается сама при первом запуске сервера.
+
+### Запуск
+
+1. Запустить модельный сервер. Он работает в фоне и занимает почти всю память GPU, поэтому второй экземпляр запускать нельзя. Если сервер уже работает, этот шаг пропустить.
+
+   ```sh
+   VENV=~/.venvs/vllm MODEL=Qwen/Qwen3-8B-AWQ SERVED_NAME=qwen3-8b-awq GPU_UTIL=0.88 \
+     ./serving/serve_vllm.sh > /tmp/vllm.log 2>&1 &
+   ```
+
+2. Подождать около полутора минут, пока сервер загрузит модель. Сервер готов, когда эта команда печатает `готов`:
+
+   ```sh
+   curl -s localhost:8000/v1/models > /dev/null && echo готов
+   ```
+
+3. Включить окружение проекта:
+
+   ```sh
+   source ~/.venvs/memsvc/bin/activate
+   ```
+
+4. Запустить ассистента. `--user` — имя пользователя: у каждого имени своя память. Память сохраняется между запусками в `~/.memsvc-app`.
+
+   ```sh
+   python -m app.chat --user alice
+   ```
+
+   Чтобы посмотреть готовую демонстрацию на чистой памяти, вместо этого запустить:
+
+   ```sh
+   python -m app.chat --user demo --data /tmp/memsvc-demo --script app/demo.txt
+   ```
+
+   `--data` — другой каталог памяти, `--script` — файл с репликами, которые выполнятся по очереди.
+
+### Завершение
+
+Выйти из чата командой `/quit`, выключить окружение и остановить сервер, чтобы освободить память GPU:
 
 ```sh
-uv sync --frozen --extra memory                    # окружение проекта по uv.lock (.venv)
-python3 -m venv ~/.venvs/vllm && ~/.venvs/vllm/bin/pip install vllm   # отдельное окружение для модельного сервера
-```
-
-Модель `Qwen/Qwen3-8B-AWQ` (~6 ГБ) скачается при первом запуске сервера.
-
-**Каждый раз**
-
-```sh
-# 1. Модельный сервер в фоне; готов, когда в /tmp/vllm.log появится «Application startup complete» (~1,5 мин)
-VENV=~/.venvs/vllm MODEL=Qwen/Qwen3-8B-AWQ SERVED_NAME=qwen3-8b-awq GPU_UTIL=0.88 \
-  ./serving/serve_vllm.sh > /tmp/vllm.log 2>&1 &
-
-# 2. Ассистент. Память сохраняется в ~/.memsvc-app между запусками, --user задаёт свою область памяти
-MEM0_TELEMETRY=False uv run --frozen --extra memory python -m app.chat --user alice
-
-# Готовая демонстрация на чистой памяти
-MEM0_TELEMETRY=False uv run --frozen --extra memory python -m app.chat --user demo --data /tmp/memsvc-demo --script app/demo.txt
-
-# 3. Остановить сервер и освободить GPU
+deactivate
 pkill -f "vllm serve"
 ```
 
@@ -46,7 +81,7 @@ pkill -f "vllm serve"
 | `/memory` | покажет все сохранённые записи |
 | `/help`, `/quit` | справка, выход |
 
-Начать с пустой памятью: удалить `~/.memsvc-app` или передать `--data` с новым каталогом. Если окружения уже собраны в `~/.venvs/memsvc` и `~/.venvs/vllm` (как на машине, где делались финальные прогоны), те же команды без uv приведены в [app/README.md](app/README.md#на-этой-машине-rtx-3060-wsl).
+Чтобы начать с пустой памятью, удалите каталог `~/.memsvc-app` или укажите новый каталог в `--data`.
 
 ## Материалы
 
@@ -79,12 +114,12 @@ pkill -f "vllm serve"
 
 ## Проверки без модели
 
-Проверкам КТ1–КТ2 хватает Python 3.10+ со стандартной библиотекой. Остальным тестам нужно окружение проекта (`uv sync --frozen --extra memory`) и кэш токенизатора Qwen3. LLM-сервер для них не нужен.
+Проверкам КТ1–КТ2 хватает Python 3.10+ со стандартной библиотекой. Остальным тестам нужно окружение проекта (`~/.venvs/memsvc`, см. «Как запустить приложение») и кэш токенизатора Qwen3. LLM-сервер для них не нужен.
 
 ```sh
 python3 -m eval.validate
 python3 -m eval.budget
-uv run --frozen --extra memory python -m unittest discover -s tests -v
+python -m unittest discover -s tests -v   # в активированном ~/.venvs/memsvc
 ```
 
 ## Финальная версия: эксперимент
@@ -92,7 +127,8 @@ uv run --frozen --extra memory python -m unittest discover -s tests -v
 Модельный сервер запускается так же, как для приложения (см. «Как запустить приложение»). Полная последовательность команд и проверок — в [docs/final.md](docs/final.md#воспроизведение).
 
 ```sh
-MEM0_TELEMETRY=False uv run --frozen --extra memory python -m final.run --out ~/runs/final   # каталог вне репозитория
+source ~/.venvs/memsvc/bin/activate
+MEM0_TELEMETRY=False python -m final.run --out ~/runs/final   # каталог вне репозитория
 ```
 
 ## Прогоны КТ3
