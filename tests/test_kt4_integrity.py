@@ -16,7 +16,7 @@ from kt4.finalize import audit, collect
 from kt4.report import dashboard, dataset, percentile, summary
 from kt4.run import run
 from memsvc.backends.b0_log import LogSuffixBackend
-from memsvc.config import load_config
+from memsvc.config import KT3_CONFIG, load_config
 
 
 class Integrity(unittest.TestCase):
@@ -26,7 +26,7 @@ class Integrity(unittest.TestCase):
         self.sink = InMemorySpanExporter()
         self.provider.add_span_processor(SimpleSpanProcessor(self.sink))
         self.addCleanup(self.provider.shutdown)
-        cfg = load_config()
+        cfg = load_config(KT3_CONFIG)
         cfg["prompt_hash"] = "test"
         llm = Mock(model="fixture", cfg=cfg["llm"])
         llm.chat_json.return_value = dict(
@@ -174,7 +174,7 @@ class Reporting(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         (record,) = logs.records
         fields = json.loads(record.getMessage())
-        self.assertEqual(set(fields), {"trace_id", "operation", "status", "elapsed_ms"})
+        self.assertEqual(set(fields), {"trace_id", "operation", "status", "elapsed_ms", "setup_wait_ms"})
         self.assertEqual(fields["trace_id"], response.headers["X-Trace-ID"])
         for secret in (token, scope["tenant"], scope["subject"], "private-message"):
             self.assertNotIn(secret, record.getMessage())

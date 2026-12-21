@@ -15,7 +15,7 @@ from kt4.api import create_app
 from kt4.report import dataset, percentile, sources
 from memsvc.backends import make_backend
 from memsvc.backends.base import scope_key
-from memsvc.config import load_config
+from memsvc.config import KT3_CONFIG, load_config
 from memsvc.embedder import Embedder
 from memsvc.state import StateStore
 
@@ -83,7 +83,7 @@ def coverage(backend=None):
         )
 
     result = dict(records=size, targets=len(targets))
-    result.update(measure(load_config()["b2"]["max_forget_candidates"]))
+    result.update(measure(load_config(KT3_CONFIG)["b2"]["max_forget_candidates"]))
     result["full_scan"] = measure(size)
     if backend is None:
         store.conn.close()
@@ -195,7 +195,7 @@ def load(system, cfg, embed):
 
 
 def probe_config(path):
-    cfg = load_config()
+    cfg = load_config(KT3_CONFIG)
     if path is not None:
         saved = json.loads(path.read_text())
         llm = saved["llm"]

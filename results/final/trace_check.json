@@ -1,0 +1,82 @@
+{
+ "B2_supplement_r2": {
+  "spans": 1181,
+  "traces": 183,
+  "status": {
+   "OK": 1181
+  },
+  "orphans": 0,
+  "traces_without_single_root": 0,
+  "service_spans_with_text": 0,
+  "span_names": {
+   "memory.recover": 20,
+   "index.neighbours": 53,
+   "llm.classify_event": 53,
+   "index.add": 53,
+   "state.commit": 53,
+   "memory.ingest": 63,
+   "memory.submit": 79,
+   "ingest": 63,
+   "index.search": 84,
+   "state.filter": 84,
+   "context.pack": 84,
+   "memory.recall": 84,
+   "recall": 84,
+   "answer": 84,
+   "query": 84,
+   "forget.ambiguity_rule": 16,
+   "memory.forget": 16,
+   "forget": 16,
+   "llm.resolve_forget": 12,
+   "forget.candidates": 12,
+   "llm.match_forget_batch": 12,
+   "forget.match": 12,
+   "llm.forget_reveal": 12,
+   "forget.derived": 12,
+   "forget.recheck": 12,
+   "state.deny_list": 12,
+   "forget.cleanup": 12
+  }
+ },
+ "B2_visible_r2": {
+  "spans": 7860,
+  "traces": 1219,
+  "status": {
+   "OK": 7849,
+   "ERROR": 11
+  },
+  "orphans": 0,
+  "traces_without_single_root": 0,
+  "service_spans_with_text": 0,
+  "span_names": {
+   "memory.recover": 120,
+   "index.neighbours": 939,
+   "llm.classify_event": 939,
+   "index.add": 927,
+   "state.commit": 939,
+   "memory.ingest": 943,
+   "memory.submit": 955,
+   "ingest": 943,
+   "index.search": 146,
+   "state.filter": 146,
+   "context.pack": 146,
+   "memory.recall": 144,
+   "recall": 144,
+   "answer": 144,
+   "query": 144,
+   "forget.ambiguity_rule": 12,
+   "llm.resolve_forget": 12,
+   "forget.candidates": 12,
+   "llm.match_forget_batch": 12,
+   "forget.match": 12,
+   "llm.forget_reveal": 12,
+   "forget.derived": 12,
+   "memory.forget": 12,
+   "forget": 12,
+   "forget.recheck": 11,
+   "state.deny_list": 11,
+   "forget.cleanup": 11
+  }
+ }
+}
+sample trace 0x18522e2b3f487b84e2633239fb086d02: 13 spans -> results/final/trace_forget.jsonl

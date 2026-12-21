@@ -13,6 +13,7 @@ from kt4.run import (
     ConsoleSpanExporter,
     SimpleSpanProcessor,
     load_config,
+    KT3_CONFIG,
     stream_client,
     run,
     scoring,
@@ -35,7 +36,7 @@ def main():
     if args.out.resolve().is_relative_to(Path.cwd().resolve()):
         parser.error("Use an external private directory")
     os.umask(0o077)
-    cfg = load_config()
+    cfg = load_config(KT3_CONFIG)
     base = f"http://127.0.0.1:{args.port}"
     with urlopen(base + "/api/tags", timeout=10) as response:
         (model,) = [

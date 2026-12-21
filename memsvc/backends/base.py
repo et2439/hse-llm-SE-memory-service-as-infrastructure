@@ -59,6 +59,30 @@ def pack_lines(lines: list[str], budget: int, *, stop_at_first_misfit: bool) -> 
     return kept, truncated
 
 
+WINDOW_FIELDS = ("context_limit", "reserved_output", "prompt_tokens")
+
+
+def apply_agent_window(query):
+    """Whole-window budget (KT4 review): a client may send `agent_window` = {context_limit, reserved_output,
+    prompt_tokens}, all in the serving model's tokens: its window, the room it keeps for the answer and what the
+    rest of its prompt already takes. Memory then gets min(token_budget, context_limit - reserved_output -
+    prompt_tokens). Too little room left (< 64 tokens) is invalid_input, never a silently empty context."""
+    if not isinstance(query, dict) or query.get("agent_window") is None:
+        return query
+    win = query["agent_window"]
+    if not isinstance(win, dict) or not all(isinstance(win.get(k), int) and not isinstance(win.get(k), bool)
+                                            and win[k] >= 0 for k in WINDOW_FIELDS):
+        raise ServiceError("invalid_input", "agent_window needs integer context_limit, reserved_output, "
+                                            "prompt_tokens")
+    room = win["context_limit"] - win["reserved_output"] - win["prompt_tokens"]
+    if room < 64:
+        raise ServiceError("invalid_input", f"agent window leaves {room} tokens for memory (< 64)")
+    budget = query.get("token_budget")
+    if isinstance(budget, int) and not isinstance(budget, bool):
+        query = dict(query, token_budget=min(budget, room))
+    return query
+
+
 @dataclass
 class OpResult:
     delivery_id: str
@@ -80,6 +104,7 @@ class RecallResult:
     items: list = field(default_factory=list)
     truncated: bool = False
     stop_reason: str = "complete"
+    token_budget_effective: int | None = None   # min(token_budget, what the agent window leaves)
     warnings: list = field(default_factory=list)
     error: dict | None = None
     latency_s: float = 0.0
@@ -106,10 +131,12 @@ class MemoryBackend(ABC):
         t0 = time.monotonic()
         with metering() as meter:
             try:
+                query = apply_agent_window(query)
                 result = self._recall(query)
             except ServiceError as exc:
                 result = RecallResult(exc.code, error=exc.to_dict())
         budget = query.get("token_budget") if isinstance(query, dict) else None
+        result.token_budget_effective = budget if isinstance(budget, int) else None
         if result.context and isinstance(budget, int):
             # Guard: per-line counts can drift from the joined string's count; trim whole records, never cut text.
             lines = result.context.split("\n")

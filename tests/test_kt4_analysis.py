@@ -9,7 +9,7 @@ from kt4.finalize import check_meter, compare, evidence, vs_oracle
 from kt4.probe import coverage, load, probe_config
 from memsvc.backends.b2_policy import PolicyBackend
 from memsvc.backends.base import scope_key
-from memsvc.config import load_config
+from memsvc.config import KT3_CONFIG, load_config
 
 
 class Statistics(unittest.TestCase):
@@ -100,7 +100,7 @@ class Forget(unittest.TestCase):
             patch("memsvc.backends.b2_policy.make_mem0"),
             patch("memsvc.backends.b2_policy.LLMClient"),
         ):
-            self.backend = PolicyBackend(load_config(), None)
+            self.backend = PolicyBackend(load_config(KT3_CONFIG), None)
         self.store = self.backend.store
         self.addCleanup(self.store.conn.close)
         self.scope = dict(tenant="test", subject="one", namespace="test")
@@ -174,7 +174,7 @@ class Forget(unittest.TestCase):
 
 class Service(unittest.TestCase):
     def test_concurrent_scopes(self):
-        result = load("B0", load_config(), None)
+        result = load("B0", load_config(KT3_CONFIG), None)
         for path in ("events", "recall"):
             self.assertEqual(result[path]["requests"], 40)
             self.assertEqual(result[path]["errors"], 0)
@@ -188,7 +188,7 @@ class Service(unittest.TestCase):
             patch("kt4.probe.urlopen") as request,
         ):
             p = Path(tmp) / "config.json"
-            cfg = load_config()
+            cfg = load_config(KT3_CONFIG)
             cfg["config_version"] = "kt4-ollama-1"
             cfg["llm"].update(
                 server="ollama",
@@ -216,7 +216,7 @@ class Service(unittest.TestCase):
             patch("kt4.probe.urlopen") as request,
         ):
             p = Path(tmp) / "config.json"
-            cfg = load_config()
+            cfg = load_config(KT3_CONFIG)
             cfg["config_version"] = "kt4-ollama-1"
             cfg["llm"]["base_url"] = "https://example.org"
             p.write_text(json.dumps(cfg))

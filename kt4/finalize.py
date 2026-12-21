@@ -12,7 +12,7 @@ from eval.common import read_jsonl, system_input
 from harness.agent import build_messages
 from harness.report import macro, paired_bootstrap, story_means
 from harness.scoring import score_ops, score_security
-from memsvc.config import file_sha256, load_config
+from memsvc.config import file_sha256, KT3_CONFIG, load_config
 from kt4.report import dashboard, dataset, summary
 
 SYSTEMS = ("B0", "B1", "B1.1", "B2", "oracle")
@@ -44,7 +44,7 @@ def check_meter(span):
 def audit(folder, cases, system):
     config_path = folder.parent / "config.json"
     config = json.loads(config_path.read_text()) if config_path.is_file() else None
-    instructions = load_config()["answer_instructions"]
+    instructions = load_config(KT3_CONFIG)["answer_instructions"]
     if config is not None and (
         config.get("pilot") or config.get("prompt_hash") != file_sha256(instructions)
     ):

@@ -54,5 +54,5 @@ def make_mem0(cfg: dict, embedder: Embedder, faults: FaultInjector, *, qdrant_pa
     })
     memory.embedding_model = embedder.with_faults(faults)
     memory.vector_store = _FaultyVectorStore(memory.vector_store, faults)
-    instrument_openai_client(memory.llm.client, llm_name, faults)
+    instrument_openai_client(memory.llm.client, llm_name, faults, llm)
     return memory
