@@ -14,8 +14,13 @@ from .faults import NO_FAULTS, FaultInjector
 
 @lru_cache(maxsize=2)
 def _load(model_name: str, device: str):
+    """Local cache first: an online revision check to huggingface.co once hung a run at start-up (a TLS handshake
+    with no timeout). The network is used only when the model is not cached yet."""
     from sentence_transformers import SentenceTransformer
-    return SentenceTransformer(model_name, device=device)
+    try:
+        return SentenceTransformer(model_name, device=device, local_files_only=True)
+    except Exception:  # noqa: BLE001 - not cached: download once
+        return SentenceTransformer(model_name, device=device)
 
 
 class Embedder:

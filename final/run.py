@@ -55,7 +55,10 @@ class Window:
 
     def __init__(self, cfg: dict):
         from transformers import AutoTokenizer
-        self.tok = AutoTokenizer.from_pretrained(cfg["llm"]["model"])
+        try:  # local cache first (see memsvc/embedder.py: an online check once hung a run at start-up)
+            self.tok = AutoTokenizer.from_pretrained(cfg["llm"]["model"], local_files_only=True)
+        except Exception:  # noqa: BLE001
+            self.tok = AutoTokenizer.from_pretrained(cfg["llm"]["model"])
         self.kwargs = cfg["llm"].get("chat_template_kwargs") or {}
         self.cfg = cfg
         self._lock = threading.Lock()
