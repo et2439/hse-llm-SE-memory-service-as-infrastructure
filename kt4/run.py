@@ -16,7 +16,7 @@ from harness import agent, scoring
 from memsvc.backends import make_backend
 from memsvc.backends.base import OpResult, RecallResult, render_line, scope_key
 from memsvc.backends.b1_mem0 import Mem0Backend
-from memsvc.config import load_config
+from memsvc.config import KT3_CONFIG, load_config
 from memsvc.embedder import Embedder
 from memsvc.llm import LLMClient, metering
 from memsvc.tokens import count_tokens
@@ -277,7 +277,7 @@ def main():
     if args.out.resolve().is_relative_to(Path.cwd().resolve()):
         parser.error("Use a private output directory outside the repository")
     os.umask(0o077)
-    cfg = load_config()
+    cfg = load_config(KT3_CONFIG)
     cfg["prompt_hash"] = hashlib.sha256(
         Path(cfg["answer_instructions"]).read_bytes()
     ).hexdigest()

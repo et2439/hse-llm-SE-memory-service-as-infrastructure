@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_CONFIG = ROOT / "configs" / "kt3_run.json"
+DEFAULT_CONFIG = ROOT / "configs" / "final_run.json"
+KT3_CONFIG = ROOT / "configs" / "kt3_run.json"  # archived KT3/KT4 runs replay with this one
 
 
 def load_config(path: Path | str = DEFAULT_CONFIG) -> dict:
@@ -14,6 +15,8 @@ def load_config(path: Path | str = DEFAULT_CONFIG) -> dict:
     cfg = json.loads(path.read_text(encoding="utf-8"))
     cfg["_path"] = str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
     cfg["_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    from .tokens import configure
+    configure(cfg.get("tokenizer"))
     return cfg
 
 

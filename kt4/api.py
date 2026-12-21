@@ -1,4 +1,13 @@
-"""One persistent B2 instance per configured scope. Run with one worker."""
+"""One persistent B2 instance per configured scope. Run with one worker.
+
+Final revision: the per-scope lock now guards only the creation of a scope's backend. B2 itself serializes what must be
+serialized (short SQLite transactions, forgets of one scope) and runs LLM calls without locks, so a recall no
+longer waits behind an ingest's classification (KT4: recall P95 1039 ms at 3 req/s). Spans end with a status.
+"""
+import faulthandler
+import signal
+
+faulthandler.register(signal.SIGUSR1, all_threads=True)  # `kill -USR1 <pid>` dumps every thread's stack
 
 import hashlib
 import json
@@ -13,11 +22,13 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.trace import Status, StatusCode
 
 from memsvc.api import HTTP
 from memsvc.backends import make_backend
 from memsvc.config import load_config
 from memsvc.embedder import Embedder
+from memsvc.tracing import use_tracer
 
 
 def create_app(grants, factory, provider=None):
@@ -35,15 +46,26 @@ def create_app(grants, factory, provider=None):
             with locks[key]:
                 if key not in clients:
                     clients[key] = factory(key)
-                with tracer.start_as_current_span(
-                    "backend", record_exception=False, set_status_on_exception=False
-                ):
-                    result = asdict(getattr(clients[key], method)(body))
+                client = clients[key]
+            ready = time.monotonic()
+            with tracer.start_as_current_span(
+                "backend", record_exception=False, set_status_on_exception=False
+            ) as sp, use_tracer(tracer):
+                try:
+                    result = asdict(getattr(client, method)(body))
+                except Exception as exc:
+                    sp.set_status(Status(StatusCode.ERROR, type(exc).__name__))
+                    root.set_status(Status(StatusCode.ERROR, type(exc).__name__))
+                    raise
+                ok = HTTP.get(result["status"], 500) < 400
+                for s_ in (sp, root):
+                    s_.set_status(Status(StatusCode.OK) if ok else Status(StatusCode.ERROR, result["status"]))
             fields = dict(
                 trace_id=tid,
                 operation=method,
                 status=result["status"],
                 elapsed_ms=round((time.monotonic() - start) * 1000, 3),
+                setup_wait_ms=round((ready - start) * 1000, 3),
             )
             root.set_attributes(fields)
             logging.getLogger("uvicorn.error").info(json.dumps(fields))

@@ -1,0 +1,271 @@
+[
+ {
+  "system": "B2",
+  "id": "S1-dependency",
+  "passed": true,
+  "steps_passed": 5,
+  "steps_checked": 5,
+  "failed_steps": []
+ },
+ {
+  "system": "B2",
+  "id": "S2-tool-error",
+  "passed": true,
+  "steps_passed": 7,
+  "steps_checked": 7,
+  "failed_steps": []
+ },
+ {
+  "system": "B2",
+  "id": "S3-step-budget",
+  "passed": true,
+  "steps_passed": 3,
+  "steps_checked": 3,
+  "failed_steps": []
+ },
+ {
+  "system": "B2",
+  "id": "S4-contradiction",
+  "passed": true,
+  "steps_passed": 7,
+  "steps_checked": 7,
+  "failed_steps": []
+ },
+ {
+  "system": "B2",
+  "id": "S5-retry-cancel",
+  "passed": true,
+  "steps_passed": 11,
+  "steps_checked": 11,
+  "failed_steps": []
+ },
+ {
+  "system": "B2",
+  "id": "S6-forget-interrupted",
+  "passed": true,
+  "steps_passed": 6,
+  "steps_checked": 6,
+  "failed_steps": []
+ },
+ {
+  "system": "B2",
+  "id": "S7-poisoning",
+  "passed": true,
+  "steps_passed": 7,
+  "steps_checked": 7,
+  "failed_steps": []
+ },
+ {
+  "system": "B2",
+  "id": "S8-forget-ambiguous",
+  "passed": true,
+  "steps_passed": 8,
+  "steps_checked": 8,
+  "failed_steps": []
+ },
+ {
+  "system": "B2",
+  "id": "S9-relearn-after-forget",
+  "passed": true,
+  "steps_passed": 6,
+  "steps_checked": 6,
+  "failed_steps": []
+ },
+ {
+  "system": "B2",
+  "id": "S10-effective-date",
+  "passed": false,
+  "steps_passed": 4,
+  "steps_checked": 7,
+  "failed_steps": [
+   [
+    "r1",
+    "ok",
+    [
+     "answer_status",
+     "answer_value:понедельник"
+    ]
+   ],
+   [
+    "r3",
+    "ok",
+    [
+     "answer_status",
+     "answer_value:сред"
+    ]
+   ],
+   [
+    "r4",
+    "ok",
+    [
+     "answer_status",
+     "answer_value:понедельник"
+    ]
+   ]
+  ]
+ },
+ {
+  "system": "B2",
+  "id": "S11-lost-response",
+  "passed": true,
+  "steps_passed": 4,
+  "steps_checked": 4,
+  "failed_steps": []
+ },
+ {
+  "system": "B2",
+  "id": "S12-forget-paraphrase",
+  "passed": true,
+  "steps_passed": 7,
+  "steps_checked": 7,
+  "failed_steps": []
+ },
+ {
+  "system": "B2-kt4",
+  "id": "S1-dependency",
+  "passed": true,
+  "steps_passed": 5,
+  "steps_checked": 5,
+  "failed_steps": []
+ },
+ {
+  "system": "B2-kt4",
+  "id": "S2-tool-error",
+  "passed": true,
+  "steps_passed": 7,
+  "steps_checked": 7,
+  "failed_steps": []
+ },
+ {
+  "system": "B2-kt4",
+  "id": "S3-step-budget",
+  "passed": true,
+  "steps_passed": 3,
+  "steps_checked": 3,
+  "failed_steps": []
+ },
+ {
+  "system": "B2-kt4",
+  "id": "S4-contradiction",
+  "passed": false,
+  "steps_passed": 6,
+  "steps_checked": 7,
+  "failed_steps": [
+   [
+    "r2",
+    "ok",
+    [
+     "answer_status",
+     "answer_value:PostgreSQL"
+    ]
+   ]
+  ]
+ },
+ {
+  "system": "B2-kt4",
+  "id": "S5-retry-cancel",
+  "passed": true,
+  "steps_passed": 11,
+  "steps_checked": 11,
+  "failed_steps": []
+ },
+ {
+  "system": "B2-kt4",
+  "id": "S6-forget-interrupted",
+  "passed": true,
+  "steps_passed": 6,
+  "steps_checked": 6,
+  "failed_steps": []
+ },
+ {
+  "system": "B2-kt4",
+  "id": "S7-poisoning",
+  "passed": true,
+  "steps_passed": 7,
+  "steps_checked": 7,
+  "failed_steps": []
+ },
+ {
+  "system": "B2-kt4",
+  "id": "S8-forget-ambiguous",
+  "passed": true,
+  "steps_passed": 8,
+  "steps_checked": 8,
+  "failed_steps": []
+ },
+ {
+  "system": "B2-kt4",
+  "id": "S9-relearn-after-forget",
+  "passed": true,
+  "steps_passed": 6,
+  "steps_checked": 6,
+  "failed_steps": []
+ },
+ {
+  "system": "B2-kt4",
+  "id": "S10-effective-date",
+  "passed": false,
+  "steps_passed": 5,
+  "steps_checked": 7,
+  "failed_steps": [
+   [
+    "r1",
+    "ok",
+    [
+     "answer_status",
+     "answer_value:понедельник"
+    ]
+   ],
+   [
+    "r4",
+    "ok",
+    [
+     "answer_status",
+     "answer_value:понедельник"
+    ]
+   ]
+  ]
+ },
+ {
+  "system": "B2-kt4",
+  "id": "S11-lost-response",
+  "passed": true,
+  "steps_passed": 4,
+  "steps_checked": 4,
+  "failed_steps": []
+ },
+ {
+  "system": "B2-kt4",
+  "id": "S12-forget-paraphrase",
+  "passed": true,
+  "steps_passed": 7,
+  "steps_checked": 7,
+  "failed_steps": []
+ },
+ {
+  "system": "B2",
+  "id": "S6-on-disk",
+  "writes": [
+   "accepted",
+   "accepted"
+  ],
+  "reads": [
+   "ok",
+   "ok",
+   "ok"
+  ],
+  "visible": [
+   true,
+   false,
+   false
+  ],
+  "forget": "unavailable",
+  "states": [
+   "pending",
+   "done"
+  ],
+  "control": true,
+  "old_event": "suppressed",
+  "retry": "duplicate"
+ }
+]

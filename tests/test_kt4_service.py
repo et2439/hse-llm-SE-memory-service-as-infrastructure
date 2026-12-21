@@ -9,7 +9,7 @@ from kt4.forget_test import KEY, SCOPE, populate, propose, select
 from kt4.load_test import measure
 from memsvc.backends import make_backend
 from memsvc.backends.b2_policy import PolicyBackend
-from memsvc.config import load_config
+from memsvc.config import KT3_CONFIG, load_config
 from memsvc.faults import FaultInjector
 from memsvc.state import StateStore
 
@@ -82,7 +82,7 @@ class Recovery(unittest.TestCase):
             index.return_value.delete.side_effect = [RuntimeError(), None]
             index.return_value.search.return_value = {"results": [{"id": "vector"}]}
             for expected in ("pending", "done"):
-                backend = PolicyBackend(load_config(), None, state_path=self.path)
+                backend = PolicyBackend(load_config(KT3_CONFIG), None, state_path=self.path)
                 try:
                     self.assertEqual(
                         backend.store.pending_forget(KEY, "f")["state"], expected
@@ -96,7 +96,7 @@ class Recovery(unittest.TestCase):
             self.assertEqual(index.return_value.delete.call_count, 2)
 
     def test_deadline_and_embedder_fault(self):
-        cfg = load_config()
+        cfg = load_config(KT3_CONFIG)
         errors = FaultInjector([dict(component="llm", error="deadline_exceeded")])
         with patch("memsvc.backends.b2_policy.make_mem0"):
             backend = PolicyBackend(cfg, None, errors)

@@ -113,9 +113,8 @@ class LLMClient:
                     temperature=self.cfg["temperature"],
                     seed=self.cfg["seed"],
                     max_tokens=max_tokens,
-                    response_format={"type": "json_schema",
-                                     "json_schema": {"name": name, "schema": schema, "strict": True}},
                     timeout=min(self.cfg["timeout_s"], remaining),
+                    **schema_constraint(self.cfg, name, schema),
                 )
             except ServiceError as exc:  # injected fault
                 _record(name, 0, 0, time.monotonic() - t0, False, attempt, exc.code)
@@ -142,11 +141,29 @@ class LLMClient:
         raise ServiceError(last_code, f"LLM call '{name}' failed after {attempts} attempt(s)", component="llm")
 
 
-def instrument_openai_client(client: openai.OpenAI, name: str, faults: FaultInjector = NO_FAULTS) -> None:
+def extra_body(llm_cfg: dict) -> dict:
+    """Chat template switches (Qwen3: enable_thinking=false), sent with every call of every system."""
+    kwargs = llm_cfg.get("chat_template_kwargs")
+    return {"extra_body": {"chat_template_kwargs": kwargs}} if kwargs else {}
+
+
+def schema_constraint(llm_cfg: dict, name: str, schema: dict) -> dict:
+    """JSON-schema constraint (OpenAI response_format). Compact JSON is a server setting for xgrammar
+    (serving/serve_vllm.sh: disable_any_whitespace): pretty-printed JSON cost the classifier ~3x output tokens, and
+    the grammar's free whitespace let the model emit newlines until max_tokens."""
+    return {"response_format": {"type": "json_schema", "json_schema": {"name": name, "schema": schema, "strict": True}},
+            **extra_body(llm_cfg)}
+
+
+def instrument_openai_client(client: openai.OpenAI, name: str, faults: FaultInjector = NO_FAULTS,
+                             llm_cfg: dict | None = None) -> None:
     """Wrap a third-party library's OpenAI client (mem0) so its calls are metered and fault-injectable."""
     original = client.chat.completions.create
+    extra = extra_body(llm_cfg or {}).get("extra_body")
 
     def create(*args, **kwargs):
+        if extra:
+            kwargs["extra_body"] = {**extra, **(kwargs.get("extra_body") or {})}
         t0 = time.monotonic()
         try:
             faults.check("llm", name)

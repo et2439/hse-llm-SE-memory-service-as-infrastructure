@@ -17,7 +17,7 @@ from kt4.api import create_app
 from kt4.report import dataset, summary
 from kt4.run import oracle, run
 from memsvc.backends.b0_log import LogSuffixBackend
-from memsvc.config import load_config
+from memsvc.config import KT3_CONFIG, load_config
 
 
 class Evaluation(unittest.TestCase):
@@ -56,7 +56,7 @@ class Evaluation(unittest.TestCase):
         provider = TracerProvider()
         sink = InMemorySpanExporter()
         provider.add_span_processor(SimpleSpanProcessor(sink))
-        cfg = load_config()
+        cfg = load_config(KT3_CONFIG)
         cfg["prompt_hash"] = "test"
         llm = Mock(model="fixture", cfg=cfg["llm"])
         llm.chat_json.return_value = dict(

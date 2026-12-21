@@ -1,0 +1,82 @@
+{
+  "config_version": "final-vllm-qwen3-8b-3",
+  "dataset_version": "1.1.0",
+  "note": "Final-submission configuration: one local vLLM server with Qwen3-8B AWQ (thinking disabled) for every LLM call of every system, Qwen3 tokenizer for all token counts and limits. Changing anything here requires a new config_version. KT3/KT4 archives keep configs/kt3_run.json.",
+  "llm": {
+    "server": "vllm",
+    "base_url": "http://127.0.0.1:8000/v1",
+    "model": "Qwen/Qwen3-8B-AWQ",
+    "served_model_name": "qwen3-8b-awq",
+    "why_this_model": "RTX 3060 12 GB: AWQ 4-bit weights ~5.7 GB leave ~4 GB of KV cache at max-model-len 16384; an 8B model was the next step named in design_doc §5.2 and §11 after the 3B model's generator errors.",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "temperature": 0.0,
+    "seed": 2439,
+    "max_tokens_answer": 512,
+    "max_tokens_classify": 160,
+    "max_tokens_forget": 200,
+    "timeout_s": 30.0,
+    "max_retries": 1,
+    "server_args": "--structured-outputs-config '{\"backend\": \"xgrammar\"}' (serving/serve_vllm.sh)"
+  },
+  "agent_window": {
+    "context_limit": 8192,
+    "reserved_output": 512,
+    "note": "Window of the answering agent (client side). The memory budget of a query is min(token_budget, context_limit - reserved_output - tokens of the rest of the prompt), counted with the Qwen chat template."
+  },
+  "embedder": {
+    "model": "intfloat/multilingual-e5-small",
+    "device": "cpu",
+    "query_prefix": "query: ",
+    "passage_prefix": "passage: "
+  },
+  "tokenizer": "Qwen/Qwen3-8B-AWQ",
+  "answer_instructions": "configs/answer_instructions_kt3.txt",
+  "b2": {
+    "search_rounds": [
+      20,
+      50,
+      100
+    ],
+    "max_forget_candidates": 60,
+    "event_token_limit": 2048,
+    "query_token_limit": 512,
+    "forget_pipeline": "scope",
+    "forget_vector_top_k": 24,
+    "forget_batch_size": 8,
+    "forget_max_candidates": 240,
+    "forget_mode": "erase",
+    "relevance": {
+      "enabled": false,
+      "min_score": null,
+      "max_gap": null
+    },
+    "ambiguity_rule": "object_names",
+    "provenance_links": "auto",
+    "supersession": "mark",
+    "forget_derived_pass": true,
+    "note": "forget_pipeline scope: whole-scope candidates + batched check + derived pass; ambiguity_rule object_names; forget_mode erase (docs/adr/004); provenance_links auto = classifier same_info links nominate forget candidates; supersession mark = 'заменено записью X с <date>' as of now; relevance cut disabled (dev-chosen cut lost required records on visible, final/retrieval.py). forget_attribute_guard: a name-pass match without the target's attribute words is not deleted outright but goes to a leak test (prompts/forget_reveal.txt): deleted only if it would still reveal the forgotten value. Dropping such matches outright (version 2) stopped the same-object over-deletion but let profile summaries leak.",
+    "forget_derived_neighbours": 12,
+    "forget_attribute_guard": true
+  },
+  "deadlines_s": {
+    "ingest": 6.0,
+    "recall": 2.0,
+    "forget": 4.0
+  },
+  "pricing": {
+    "api_equivalent": {
+      "model": "gpt-6-luna",
+      "usd_per_1m_input": 0.1,
+      "usd_per_1m_output": 0.5,
+      "source": "eval/budget_inputs.json (KT1/KT2 price scenario)"
+    },
+    "local_gpu": {
+      "gpu": "RTX 3060 12 GB",
+      "usd_per_gpu_hour": 0.2,
+      "assumption": "cloud rental of a comparable 12 GB GPU; not a quote"
+    }
+  },
+  "answer_instructions_note": "Unchanged from KT3/KT4 so that the generator is the only change against the KT4 numbers."
+}
