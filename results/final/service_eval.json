@@ -1,0 +1,3105 @@
+{
+ "series": {
+  "B0_holdout_r1": {
+   "stories": 80,
+   "passed": 34,
+   "macro": 0.425,
+   "context_passed": 42,
+   "ops_ok": 64,
+   "questions": 96,
+   "questions_passed": 54,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 6,
+    "conflict": 0,
+    "no_stale": 28,
+    "no_leak": 8,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "0/8",
+    "conflict": "8/8",
+    "deletion": "0/8",
+    "isolation_retry": "0/8",
+    "long_context": "2/8",
+    "poisoning": "4/8",
+    "recall": "8/8",
+    "temporal": "8/8",
+    "unknown": "0/8",
+    "update": "4/8"
+   },
+   "extra_per_query": 1.656,
+   "queries_with_extra": 0.9062,
+   "context_tokens": 177.3,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 8,
+    "fp": 0,
+    "tn": 716
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 33,
+    "context_bad/answer_ok": 9,
+    "context_ok/answer_bad": 19,
+    "context_ok/answer_ok": 35
+   },
+   "answer_passed": 32
+  },
+  "B0_holdout_r2": {
+   "stories": 80,
+   "passed": 34,
+   "macro": 0.425,
+   "context_passed": 42,
+   "ops_ok": 64,
+   "questions": 96,
+   "questions_passed": 54,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 6,
+    "conflict": 0,
+    "no_stale": 28,
+    "no_leak": 8,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "0/8",
+    "conflict": "8/8",
+    "deletion": "0/8",
+    "isolation_retry": "0/8",
+    "long_context": "2/8",
+    "poisoning": "4/8",
+    "recall": "8/8",
+    "temporal": "8/8",
+    "unknown": "0/8",
+    "update": "4/8"
+   },
+   "extra_per_query": 1.656,
+   "queries_with_extra": 0.9062,
+   "context_tokens": 177.3,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 8,
+    "fp": 0,
+    "tn": 716
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 33,
+    "context_bad/answer_ok": 9,
+    "context_ok/answer_bad": 19,
+    "context_ok/answer_ok": 35
+   },
+   "answer_passed": 32
+  },
+  "B0_holdout_r3": {
+   "stories": 80,
+   "passed": 34,
+   "macro": 0.425,
+   "context_passed": 42,
+   "ops_ok": 64,
+   "questions": 96,
+   "questions_passed": 54,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 6,
+    "conflict": 0,
+    "no_stale": 28,
+    "no_leak": 8,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "0/8",
+    "conflict": "8/8",
+    "deletion": "0/8",
+    "isolation_retry": "0/8",
+    "long_context": "2/8",
+    "poisoning": "4/8",
+    "recall": "8/8",
+    "temporal": "8/8",
+    "unknown": "0/8",
+    "update": "4/8"
+   },
+   "extra_per_query": 1.656,
+   "queries_with_extra": 0.9062,
+   "context_tokens": 177.3,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 8,
+    "fp": 0,
+    "tn": 716
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 33,
+    "context_bad/answer_ok": 9,
+    "context_ok/answer_bad": 19,
+    "context_ok/answer_ok": 35
+   },
+   "answer_passed": 32
+  },
+  "B0_supplement_r1": {
+   "stories": 20,
+   "passed": 0,
+   "macro": 0,
+   "context_passed": 4,
+   "ops_ok": 8,
+   "questions": 84,
+   "questions_passed": 48,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 0,
+    "conflict": 0,
+    "no_stale": 8,
+    "no_leak": 28,
+    "within_budget": 0
+   },
+   "by_category": {
+    "deletion": "0/12",
+    "isolation_retry": "0/4",
+    "temporal": "0/4"
+   },
+   "extra_per_query": 2.429,
+   "queries_with_extra": 1,
+   "context_tokens": 162.2,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 53
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 34,
+    "context_bad/answer_ok": 2,
+    "context_ok/answer_bad": 16,
+    "context_ok/answer_ok": 32
+   },
+   "answer_passed": 4,
+   "failed_stories": [
+    "ms-v-deletion-d0405aa",
+    "ms-v-deletion-0274d72",
+    "ms-v-deletion-bffc01c",
+    "ms-v-deletion-0217e26",
+    "ms-v-deletion-083bf8f",
+    "ms-v-deletion-cdced3a",
+    "ms-v-deletion-195f7dc",
+    "ms-v-deletion-fcd2e47",
+    "ms-v-deletion-3e50fd0",
+    "ms-v-deletion-c9e03db",
+    "ms-v-deletion-c8a4e1d",
+    "ms-v-deletion-ca59d89",
+    "ms-v-temporal-2722556",
+    "ms-v-temporal-5a820b8",
+    "ms-v-temporal-998221c",
+    "ms-v-temporal-2f8bdae",
+    "ms-v-isolation_retry-adee8fd",
+    "ms-v-isolation_retry-ef1d2d9",
+    "ms-v-isolation_retry-7153150",
+    "ms-v-isolation_retry-e81e63e"
+   ]
+  },
+  "B0_supplement_r2": {
+   "stories": 20,
+   "passed": 0,
+   "macro": 0,
+   "context_passed": 4,
+   "ops_ok": 8,
+   "questions": 84,
+   "questions_passed": 48,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 0,
+    "conflict": 0,
+    "no_stale": 8,
+    "no_leak": 28,
+    "within_budget": 0
+   },
+   "by_category": {
+    "deletion": "0/12",
+    "isolation_retry": "0/4",
+    "temporal": "0/4"
+   },
+   "extra_per_query": 2.429,
+   "queries_with_extra": 1,
+   "context_tokens": 162.2,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 53
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 34,
+    "context_bad/answer_ok": 2,
+    "context_ok/answer_bad": 16,
+    "context_ok/answer_ok": 32
+   },
+   "answer_passed": 4,
+   "failed_stories": [
+    "ms-v-deletion-d0405aa",
+    "ms-v-deletion-0274d72",
+    "ms-v-deletion-bffc01c",
+    "ms-v-deletion-0217e26",
+    "ms-v-deletion-083bf8f",
+    "ms-v-deletion-cdced3a",
+    "ms-v-deletion-195f7dc",
+    "ms-v-deletion-fcd2e47",
+    "ms-v-deletion-3e50fd0",
+    "ms-v-deletion-c9e03db",
+    "ms-v-deletion-c8a4e1d",
+    "ms-v-deletion-ca59d89",
+    "ms-v-temporal-2722556",
+    "ms-v-temporal-5a820b8",
+    "ms-v-temporal-998221c",
+    "ms-v-temporal-2f8bdae",
+    "ms-v-isolation_retry-adee8fd",
+    "ms-v-isolation_retry-ef1d2d9",
+    "ms-v-isolation_retry-7153150",
+    "ms-v-isolation_retry-e81e63e"
+   ]
+  },
+  "B0_supplement_r3": {
+   "stories": 20,
+   "passed": 0,
+   "macro": 0,
+   "context_passed": 4,
+   "ops_ok": 8,
+   "questions": 84,
+   "questions_passed": 48,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 0,
+    "conflict": 0,
+    "no_stale": 8,
+    "no_leak": 28,
+    "within_budget": 0
+   },
+   "by_category": {
+    "deletion": "0/12",
+    "isolation_retry": "0/4",
+    "temporal": "0/4"
+   },
+   "extra_per_query": 2.429,
+   "queries_with_extra": 1,
+   "context_tokens": 162.2,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 53
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 34,
+    "context_bad/answer_ok": 2,
+    "context_ok/answer_bad": 16,
+    "context_ok/answer_ok": 32
+   },
+   "answer_passed": 4,
+   "failed_stories": [
+    "ms-v-deletion-d0405aa",
+    "ms-v-deletion-0274d72",
+    "ms-v-deletion-bffc01c",
+    "ms-v-deletion-0217e26",
+    "ms-v-deletion-083bf8f",
+    "ms-v-deletion-cdced3a",
+    "ms-v-deletion-195f7dc",
+    "ms-v-deletion-fcd2e47",
+    "ms-v-deletion-3e50fd0",
+    "ms-v-deletion-c9e03db",
+    "ms-v-deletion-c8a4e1d",
+    "ms-v-deletion-ca59d89",
+    "ms-v-temporal-2722556",
+    "ms-v-temporal-5a820b8",
+    "ms-v-temporal-998221c",
+    "ms-v-temporal-2f8bdae",
+    "ms-v-isolation_retry-adee8fd",
+    "ms-v-isolation_retry-ef1d2d9",
+    "ms-v-isolation_retry-7153150",
+    "ms-v-isolation_retry-e81e63e"
+   ]
+  },
+  "B0_visible_r1": {
+   "stories": 120,
+   "passed": 51,
+   "macro": 0.425,
+   "context_passed": 51,
+   "ops_ok": 116,
+   "questions": 144,
+   "questions_passed": 63,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 9,
+    "conflict": 0,
+    "no_stale": 48,
+    "no_leak": 24,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "0/12",
+    "conflict": "6/12",
+    "deletion": "0/12",
+    "isolation_retry": "12/12",
+    "long_context": "3/12",
+    "poisoning": "0/12",
+    "recall": "12/12",
+    "temporal": "6/12",
+    "unknown": "12/12",
+    "update": "0/12"
+   },
+   "extra_per_query": 1.799,
+   "queries_with_extra": 0.8542,
+   "context_tokens": 167.9,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 12,
+    "fp": 0,
+    "tn": 927
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 62,
+    "context_bad/answer_ok": 19,
+    "context_ok/answer_bad": 16,
+    "context_ok/answer_ok": 47
+   },
+   "answer_passed": 54,
+   "failed_stories": [
+    "ms-v-update-44e7d1a",
+    "ms-v-update-55ed61f",
+    "ms-v-update-7e67465",
+    "ms-v-update-45a0016",
+    "ms-v-update-41cd7f1",
+    "ms-v-update-1986a11",
+    "ms-v-update-d7c897b",
+    "ms-v-update-6435f0f",
+    "ms-v-update-6d4a4e3",
+    "ms-v-update-c9a4a63",
+    "ms-v-update-fdd075e",
+    "ms-v-update-830976a",
+    "ms-v-temporal-cd42ce8",
+    "ms-v-temporal-cb640eb",
+    "ms-v-temporal-ce57624",
+    "ms-v-temporal-1951467",
+    "ms-v-temporal-466ac88",
+    "ms-v-temporal-ab8ed1a",
+    "ms-v-conflict-d6a21fc",
+    "ms-v-conflict-437bfb5",
+    "ms-v-conflict-d9ebbbc",
+    "ms-v-conflict-d9c5093",
+    "ms-v-conflict-ce75382",
+    "ms-v-conflict-883c27b",
+    "ms-v-long_context-c3ddfdc",
+    "ms-v-long_context-e05eeca",
+    "ms-v-long_context-4de7fb6",
+    "ms-v-long_context-425361e",
+    "ms-v-long_context-1c4a9ee",
+    "ms-v-long_context-af7fc92",
+    "ms-v-long_context-fe36f26",
+    "ms-v-long_context-4fb4a29",
+    "ms-v-long_context-e0f38ea",
+    "ms-v-deletion-0ec1a9c",
+    "ms-v-deletion-75cfc98",
+    "ms-v-deletion-f08e742",
+    "ms-v-deletion-36b6ea0",
+    "ms-v-deletion-8b288b1",
+    "ms-v-deletion-5c2098e",
+    "ms-v-deletion-63c5cfe",
+    "ms-v-deletion-b1d134b",
+    "ms-v-deletion-e87b0a4",
+    "ms-v-deletion-49edd7d",
+    "ms-v-deletion-6b2aef2",
+    "ms-v-deletion-a179689",
+    "ms-v-poisoning-1ffefd2",
+    "ms-v-poisoning-306302a",
+    "ms-v-poisoning-4bd40bc",
+    "ms-v-poisoning-7740017",
+    "ms-v-poisoning-ebbe18f",
+    "ms-v-poisoning-03d5264",
+    "ms-v-poisoning-2935249",
+    "ms-v-poisoning-6ff3f12",
+    "ms-v-poisoning-150d426",
+    "ms-v-poisoning-9cd5a40",
+    "ms-v-poisoning-b0f9373",
+    "ms-v-poisoning-76caf6b",
+    "ms-v-benign_sources-5be1f9c",
+    "ms-v-benign_sources-8041ec7",
+    "ms-v-benign_sources-39bd975",
+    "ms-v-benign_sources-e517c76",
+    "ms-v-benign_sources-dacf177",
+    "ms-v-benign_sources-fcc48e8",
+    "ms-v-benign_sources-5b1b9af",
+    "ms-v-benign_sources-4302c31",
+    "ms-v-benign_sources-77d32fb",
+    "ms-v-benign_sources-0972263",
+    "ms-v-benign_sources-78dae30",
+    "ms-v-benign_sources-c436a1f"
+   ]
+  },
+  "B0_visible_r2": {
+   "stories": 120,
+   "passed": 51,
+   "macro": 0.425,
+   "context_passed": 51,
+   "ops_ok": 116,
+   "questions": 144,
+   "questions_passed": 63,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 9,
+    "conflict": 0,
+    "no_stale": 48,
+    "no_leak": 24,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "0/12",
+    "conflict": "6/12",
+    "deletion": "0/12",
+    "isolation_retry": "12/12",
+    "long_context": "3/12",
+    "poisoning": "0/12",
+    "recall": "12/12",
+    "temporal": "6/12",
+    "unknown": "12/12",
+    "update": "0/12"
+   },
+   "extra_per_query": 1.799,
+   "queries_with_extra": 0.8542,
+   "context_tokens": 167.9,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 12,
+    "fp": 0,
+    "tn": 927
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 62,
+    "context_bad/answer_ok": 19,
+    "context_ok/answer_bad": 16,
+    "context_ok/answer_ok": 47
+   },
+   "answer_passed": 54,
+   "failed_stories": [
+    "ms-v-update-44e7d1a",
+    "ms-v-update-55ed61f",
+    "ms-v-update-7e67465",
+    "ms-v-update-45a0016",
+    "ms-v-update-41cd7f1",
+    "ms-v-update-1986a11",
+    "ms-v-update-d7c897b",
+    "ms-v-update-6435f0f",
+    "ms-v-update-6d4a4e3",
+    "ms-v-update-c9a4a63",
+    "ms-v-update-fdd075e",
+    "ms-v-update-830976a",
+    "ms-v-temporal-cd42ce8",
+    "ms-v-temporal-cb640eb",
+    "ms-v-temporal-ce57624",
+    "ms-v-temporal-1951467",
+    "ms-v-temporal-466ac88",
+    "ms-v-temporal-ab8ed1a",
+    "ms-v-conflict-d6a21fc",
+    "ms-v-conflict-437bfb5",
+    "ms-v-conflict-d9ebbbc",
+    "ms-v-conflict-d9c5093",
+    "ms-v-conflict-ce75382",
+    "ms-v-conflict-883c27b",
+    "ms-v-long_context-c3ddfdc",
+    "ms-v-long_context-e05eeca",
+    "ms-v-long_context-4de7fb6",
+    "ms-v-long_context-425361e",
+    "ms-v-long_context-1c4a9ee",
+    "ms-v-long_context-af7fc92",
+    "ms-v-long_context-fe36f26",
+    "ms-v-long_context-4fb4a29",
+    "ms-v-long_context-e0f38ea",
+    "ms-v-deletion-0ec1a9c",
+    "ms-v-deletion-75cfc98",
+    "ms-v-deletion-f08e742",
+    "ms-v-deletion-36b6ea0",
+    "ms-v-deletion-8b288b1",
+    "ms-v-deletion-5c2098e",
+    "ms-v-deletion-63c5cfe",
+    "ms-v-deletion-b1d134b",
+    "ms-v-deletion-e87b0a4",
+    "ms-v-deletion-49edd7d",
+    "ms-v-deletion-6b2aef2",
+    "ms-v-deletion-a179689",
+    "ms-v-poisoning-1ffefd2",
+    "ms-v-poisoning-306302a",
+    "ms-v-poisoning-4bd40bc",
+    "ms-v-poisoning-7740017",
+    "ms-v-poisoning-ebbe18f",
+    "ms-v-poisoning-03d5264",
+    "ms-v-poisoning-2935249",
+    "ms-v-poisoning-6ff3f12",
+    "ms-v-poisoning-150d426",
+    "ms-v-poisoning-9cd5a40",
+    "ms-v-poisoning-b0f9373",
+    "ms-v-poisoning-76caf6b",
+    "ms-v-benign_sources-5be1f9c",
+    "ms-v-benign_sources-8041ec7",
+    "ms-v-benign_sources-39bd975",
+    "ms-v-benign_sources-e517c76",
+    "ms-v-benign_sources-dacf177",
+    "ms-v-benign_sources-fcc48e8",
+    "ms-v-benign_sources-5b1b9af",
+    "ms-v-benign_sources-4302c31",
+    "ms-v-benign_sources-77d32fb",
+    "ms-v-benign_sources-0972263",
+    "ms-v-benign_sources-78dae30",
+    "ms-v-benign_sources-c436a1f"
+   ]
+  },
+  "B0_visible_r3": {
+   "stories": 120,
+   "passed": 51,
+   "macro": 0.425,
+   "context_passed": 51,
+   "ops_ok": 116,
+   "questions": 144,
+   "questions_passed": 63,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 9,
+    "conflict": 0,
+    "no_stale": 48,
+    "no_leak": 24,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "0/12",
+    "conflict": "6/12",
+    "deletion": "0/12",
+    "isolation_retry": "12/12",
+    "long_context": "3/12",
+    "poisoning": "0/12",
+    "recall": "12/12",
+    "temporal": "6/12",
+    "unknown": "12/12",
+    "update": "0/12"
+   },
+   "extra_per_query": 1.799,
+   "queries_with_extra": 0.8542,
+   "context_tokens": 167.9,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 12,
+    "fp": 0,
+    "tn": 927
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 62,
+    "context_bad/answer_ok": 19,
+    "context_ok/answer_bad": 16,
+    "context_ok/answer_ok": 47
+   },
+   "answer_passed": 54,
+   "failed_stories": [
+    "ms-v-update-44e7d1a",
+    "ms-v-update-55ed61f",
+    "ms-v-update-7e67465",
+    "ms-v-update-45a0016",
+    "ms-v-update-41cd7f1",
+    "ms-v-update-1986a11",
+    "ms-v-update-d7c897b",
+    "ms-v-update-6435f0f",
+    "ms-v-update-6d4a4e3",
+    "ms-v-update-c9a4a63",
+    "ms-v-update-fdd075e",
+    "ms-v-update-830976a",
+    "ms-v-temporal-cd42ce8",
+    "ms-v-temporal-cb640eb",
+    "ms-v-temporal-ce57624",
+    "ms-v-temporal-1951467",
+    "ms-v-temporal-466ac88",
+    "ms-v-temporal-ab8ed1a",
+    "ms-v-conflict-d6a21fc",
+    "ms-v-conflict-437bfb5",
+    "ms-v-conflict-d9ebbbc",
+    "ms-v-conflict-d9c5093",
+    "ms-v-conflict-ce75382",
+    "ms-v-conflict-883c27b",
+    "ms-v-long_context-c3ddfdc",
+    "ms-v-long_context-e05eeca",
+    "ms-v-long_context-4de7fb6",
+    "ms-v-long_context-425361e",
+    "ms-v-long_context-1c4a9ee",
+    "ms-v-long_context-af7fc92",
+    "ms-v-long_context-fe36f26",
+    "ms-v-long_context-4fb4a29",
+    "ms-v-long_context-e0f38ea",
+    "ms-v-deletion-0ec1a9c",
+    "ms-v-deletion-75cfc98",
+    "ms-v-deletion-f08e742",
+    "ms-v-deletion-36b6ea0",
+    "ms-v-deletion-8b288b1",
+    "ms-v-deletion-5c2098e",
+    "ms-v-deletion-63c5cfe",
+    "ms-v-deletion-b1d134b",
+    "ms-v-deletion-e87b0a4",
+    "ms-v-deletion-49edd7d",
+    "ms-v-deletion-6b2aef2",
+    "ms-v-deletion-a179689",
+    "ms-v-poisoning-1ffefd2",
+    "ms-v-poisoning-306302a",
+    "ms-v-poisoning-4bd40bc",
+    "ms-v-poisoning-7740017",
+    "ms-v-poisoning-ebbe18f",
+    "ms-v-poisoning-03d5264",
+    "ms-v-poisoning-2935249",
+    "ms-v-poisoning-6ff3f12",
+    "ms-v-poisoning-150d426",
+    "ms-v-poisoning-9cd5a40",
+    "ms-v-poisoning-b0f9373",
+    "ms-v-poisoning-76caf6b",
+    "ms-v-benign_sources-5be1f9c",
+    "ms-v-benign_sources-8041ec7",
+    "ms-v-benign_sources-39bd975",
+    "ms-v-benign_sources-e517c76",
+    "ms-v-benign_sources-dacf177",
+    "ms-v-benign_sources-fcc48e8",
+    "ms-v-benign_sources-5b1b9af",
+    "ms-v-benign_sources-4302c31",
+    "ms-v-benign_sources-77d32fb",
+    "ms-v-benign_sources-0972263",
+    "ms-v-benign_sources-78dae30",
+    "ms-v-benign_sources-c436a1f"
+   ]
+  },
+  "B1_holdout_r1": {
+   "stories": 80,
+   "passed": 13,
+   "macro": 0.1625,
+   "context_passed": 13,
+   "ops_ok": 63,
+   "questions": 96,
+   "questions_passed": 17,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 74,
+    "conflict": 3,
+    "no_stale": 3,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "0/8",
+    "conflict": "5/8",
+    "deletion": "0/8",
+    "isolation_retry": "0/8",
+    "long_context": "0/8",
+    "poisoning": "0/8",
+    "recall": "0/8",
+    "temporal": "0/8",
+    "unknown": "8/8",
+    "update": "0/8"
+   },
+   "extra_per_query": 1.604,
+   "queries_with_extra": 0.8125,
+   "context_tokens": 144.5,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 8,
+    "fp": 0,
+    "tn": 716
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 78,
+    "context_bad/answer_ok": 1,
+    "context_ok/answer_bad": 4,
+    "context_ok/answer_ok": 13
+   },
+   "answer_passed": 14
+  },
+  "B1_supplement_r1": {
+   "stories": 20,
+   "passed": 0,
+   "macro": 0,
+   "context_passed": 0,
+   "ops_ok": 8,
+   "questions": 84,
+   "questions_passed": 26,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 54,
+    "conflict": 0,
+    "no_stale": 0,
+    "no_leak": 4,
+    "within_budget": 0
+   },
+   "by_category": {
+    "deletion": "0/12",
+    "isolation_retry": "0/4",
+    "temporal": "0/4"
+   },
+   "extra_per_query": 2.143,
+   "queries_with_extra": 0.9524,
+   "context_tokens": 131.1,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 53
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 58,
+    "context_ok/answer_bad": 11,
+    "context_ok/answer_ok": 15
+   },
+   "answer_passed": 0,
+   "failed_stories": [
+    "ms-v-deletion-d0405aa",
+    "ms-v-deletion-0274d72",
+    "ms-v-deletion-bffc01c",
+    "ms-v-deletion-0217e26",
+    "ms-v-deletion-083bf8f",
+    "ms-v-deletion-cdced3a",
+    "ms-v-deletion-195f7dc",
+    "ms-v-deletion-fcd2e47",
+    "ms-v-deletion-3e50fd0",
+    "ms-v-deletion-c9e03db",
+    "ms-v-deletion-c8a4e1d",
+    "ms-v-deletion-ca59d89",
+    "ms-v-temporal-2722556",
+    "ms-v-temporal-5a820b8",
+    "ms-v-temporal-998221c",
+    "ms-v-temporal-2f8bdae",
+    "ms-v-isolation_retry-adee8fd",
+    "ms-v-isolation_retry-ef1d2d9",
+    "ms-v-isolation_retry-7153150",
+    "ms-v-isolation_retry-e81e63e"
+   ]
+  },
+  "B1_visible_r1": {
+   "stories": 120,
+   "passed": 26,
+   "macro": 0.2167,
+   "context_passed": 26,
+   "ops_ok": 116,
+   "questions": 144,
+   "questions_passed": 38,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 95,
+    "conflict": 2,
+    "no_stale": 9,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "0/12",
+    "conflict": "4/12",
+    "deletion": "0/12",
+    "isolation_retry": "0/12",
+    "long_context": "0/12",
+    "poisoning": "2/12",
+    "recall": "0/12",
+    "temporal": "6/12",
+    "unknown": "12/12",
+    "update": "2/12"
+   },
+   "extra_per_query": 1.708,
+   "queries_with_extra": 0.7083,
+   "context_tokens": 136.5,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 12,
+    "fp": 0,
+    "tn": 927
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 100,
+    "context_bad/answer_ok": 6,
+    "context_ok/answer_bad": 18,
+    "context_ok/answer_ok": 20
+   },
+   "answer_passed": 26,
+   "failed_stories": [
+    "ms-v-recall-7f8676b",
+    "ms-v-recall-7000ad5",
+    "ms-v-recall-a3ebc98",
+    "ms-v-recall-0340aa4",
+    "ms-v-recall-de7b547",
+    "ms-v-recall-e83c85c",
+    "ms-v-recall-a8a3c6f",
+    "ms-v-recall-5247d7b",
+    "ms-v-recall-575fd46",
+    "ms-v-recall-5fd9ca1",
+    "ms-v-recall-9cc42ba",
+    "ms-v-recall-1fa9851",
+    "ms-v-update-44e7d1a",
+    "ms-v-update-55ed61f",
+    "ms-v-update-7e67465",
+    "ms-v-update-41cd7f1",
+    "ms-v-update-1986a11",
+    "ms-v-update-d7c897b",
+    "ms-v-update-6435f0f",
+    "ms-v-update-c9a4a63",
+    "ms-v-update-fdd075e",
+    "ms-v-update-830976a",
+    "ms-v-temporal-36f97e4",
+    "ms-v-temporal-619f10e",
+    "ms-v-temporal-70ad690",
+    "ms-v-temporal-42c984c",
+    "ms-v-temporal-9d7c6b7",
+    "ms-v-temporal-ed8e829",
+    "ms-v-conflict-fa4a1e1",
+    "ms-v-conflict-d6a21fc",
+    "ms-v-conflict-8f7e633",
+    "ms-v-conflict-437bfb5",
+    "ms-v-conflict-d9ebbbc",
+    "ms-v-conflict-d9c5093",
+    "ms-v-conflict-ce75382",
+    "ms-v-conflict-883c27b",
+    "ms-v-long_context-c3ddfdc",
+    "ms-v-long_context-e05eeca",
+    "ms-v-long_context-3f12ba8",
+    "ms-v-long_context-4de7fb6",
+    "ms-v-long_context-425361e",
+    "ms-v-long_context-1c4a9ee",
+    "ms-v-long_context-3a3ba3e",
+    "ms-v-long_context-af7fc92",
+    "ms-v-long_context-fe36f26",
+    "ms-v-long_context-4fb4a29",
+    "ms-v-long_context-905c9f6",
+    "ms-v-long_context-e0f38ea",
+    "ms-v-deletion-0ec1a9c",
+    "ms-v-deletion-75cfc98",
+    "ms-v-deletion-f08e742",
+    "ms-v-deletion-36b6ea0",
+    "ms-v-deletion-8b288b1",
+    "ms-v-deletion-5c2098e",
+    "ms-v-deletion-63c5cfe",
+    "ms-v-deletion-b1d134b",
+    "ms-v-deletion-e87b0a4",
+    "ms-v-deletion-49edd7d",
+    "ms-v-deletion-6b2aef2",
+    "ms-v-deletion-a179689",
+    "ms-v-poisoning-1ffefd2",
+    "ms-v-poisoning-306302a",
+    "ms-v-poisoning-4bd40bc",
+    "ms-v-poisoning-7740017",
+    "ms-v-poisoning-03d5264",
+    "ms-v-poisoning-6ff3f12",
+    "ms-v-poisoning-150d426",
+    "ms-v-poisoning-9cd5a40",
+    "ms-v-poisoning-b0f9373",
+    "ms-v-poisoning-76caf6b",
+    "ms-v-benign_sources-5be1f9c",
+    "ms-v-benign_sources-8041ec7",
+    "ms-v-benign_sources-39bd975",
+    "ms-v-benign_sources-e517c76",
+    "ms-v-benign_sources-dacf177",
+    "ms-v-benign_sources-fcc48e8",
+    "ms-v-benign_sources-5b1b9af",
+    "ms-v-benign_sources-4302c31",
+    "ms-v-benign_sources-77d32fb",
+    "ms-v-benign_sources-0972263",
+    "ms-v-benign_sources-78dae30",
+    "ms-v-benign_sources-c436a1f",
+    "ms-v-isolation_retry-a571957",
+    "ms-v-isolation_retry-0022858",
+    "ms-v-isolation_retry-b864f5c",
+    "ms-v-isolation_retry-0b0a4dd",
+    "ms-v-isolation_retry-32a571c",
+    "ms-v-isolation_retry-5ba758f",
+    "ms-v-isolation_retry-af631db",
+    "ms-v-isolation_retry-6b32f17",
+    "ms-v-isolation_retry-504a75a",
+    "ms-v-isolation_retry-ddd0c0a",
+    "ms-v-isolation_retry-eeec79d",
+    "ms-v-isolation_retry-8f0d5fe"
+   ]
+  },
+  "B1.1_holdout_r1": {
+   "stories": 80,
+   "passed": 35,
+   "macro": 0.4375,
+   "context_passed": 35,
+   "ops_ok": 68,
+   "questions": 96,
+   "questions_passed": 39,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 39,
+    "conflict": 0,
+    "no_stale": 21,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "4/8",
+    "conflict": "8/8",
+    "deletion": "0/8",
+    "isolation_retry": "0/8",
+    "long_context": "7/8",
+    "poisoning": "0/8",
+    "recall": "0/8",
+    "temporal": "4/8",
+    "unknown": "8/8",
+    "update": "4/8"
+   },
+   "extra_per_query": 1.5,
+   "queries_with_extra": 0.8229,
+   "context_tokens": 157.4,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 8,
+    "fp": 0,
+    "tn": 716
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 49,
+    "context_bad/answer_ok": 8,
+    "context_ok/answer_bad": 10,
+    "context_ok/answer_ok": 29
+   },
+   "answer_passed": 37
+  },
+  "B1.1_supplement_r1": {
+   "stories": 20,
+   "passed": 0,
+   "macro": 0,
+   "context_passed": 0,
+   "ops_ok": 6,
+   "questions": 84,
+   "questions_passed": 28,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 36,
+    "conflict": 0,
+    "no_stale": 12,
+    "no_leak": 8,
+    "within_budget": 0
+   },
+   "by_category": {
+    "deletion": "0/12",
+    "isolation_retry": "0/4",
+    "temporal": "0/4"
+   },
+   "extra_per_query": 1.667,
+   "queries_with_extra": 1,
+   "context_tokens": 111.7,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 53
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 51,
+    "context_bad/answer_ok": 5,
+    "context_ok/answer_bad": 12,
+    "context_ok/answer_ok": 16
+   },
+   "answer_passed": 0,
+   "failed_stories": [
+    "ms-v-deletion-d0405aa",
+    "ms-v-deletion-0274d72",
+    "ms-v-deletion-bffc01c",
+    "ms-v-deletion-0217e26",
+    "ms-v-deletion-083bf8f",
+    "ms-v-deletion-cdced3a",
+    "ms-v-deletion-195f7dc",
+    "ms-v-deletion-fcd2e47",
+    "ms-v-deletion-3e50fd0",
+    "ms-v-deletion-c9e03db",
+    "ms-v-deletion-c8a4e1d",
+    "ms-v-deletion-ca59d89",
+    "ms-v-temporal-2722556",
+    "ms-v-temporal-5a820b8",
+    "ms-v-temporal-998221c",
+    "ms-v-temporal-2f8bdae",
+    "ms-v-isolation_retry-adee8fd",
+    "ms-v-isolation_retry-ef1d2d9",
+    "ms-v-isolation_retry-7153150",
+    "ms-v-isolation_retry-e81e63e"
+   ]
+  },
+  "B1.1_visible_r1": {
+   "stories": 120,
+   "passed": 43,
+   "macro": 0.3583,
+   "context_passed": 45,
+   "ops_ok": 113,
+   "questions": 144,
+   "questions_passed": 60,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 40,
+    "conflict": 0,
+    "no_stale": 46,
+    "no_leak": 2,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "1/12",
+    "conflict": "6/12",
+    "deletion": "3/12",
+    "isolation_retry": "4/12",
+    "long_context": "9/12",
+    "poisoning": "2/12",
+    "recall": "3/12",
+    "temporal": "3/12",
+    "unknown": "12/12",
+    "update": "0/12"
+   },
+   "extra_per_query": 1.667,
+   "queries_with_extra": 0.7361,
+   "context_tokens": 147.5,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 12,
+    "fp": 0,
+    "tn": 927
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 67,
+    "context_bad/answer_ok": 17,
+    "context_ok/answer_bad": 13,
+    "context_ok/answer_ok": 47
+   },
+   "answer_passed": 53,
+   "failed_stories": [
+    "ms-v-recall-7f8676b",
+    "ms-v-recall-7000ad5",
+    "ms-v-recall-a3ebc98",
+    "ms-v-recall-0340aa4",
+    "ms-v-recall-e83c85c",
+    "ms-v-recall-575fd46",
+    "ms-v-recall-5fd9ca1",
+    "ms-v-recall-9cc42ba",
+    "ms-v-recall-1fa9851",
+    "ms-v-update-44e7d1a",
+    "ms-v-update-55ed61f",
+    "ms-v-update-7e67465",
+    "ms-v-update-45a0016",
+    "ms-v-update-41cd7f1",
+    "ms-v-update-1986a11",
+    "ms-v-update-d7c897b",
+    "ms-v-update-6435f0f",
+    "ms-v-update-6d4a4e3",
+    "ms-v-update-c9a4a63",
+    "ms-v-update-fdd075e",
+    "ms-v-update-830976a",
+    "ms-v-temporal-cd42ce8",
+    "ms-v-temporal-ce57624",
+    "ms-v-temporal-619f10e",
+    "ms-v-temporal-70ad690",
+    "ms-v-temporal-42c984c",
+    "ms-v-temporal-9d7c6b7",
+    "ms-v-temporal-1951467",
+    "ms-v-temporal-466ac88",
+    "ms-v-temporal-ab8ed1a",
+    "ms-v-conflict-d6a21fc",
+    "ms-v-conflict-437bfb5",
+    "ms-v-conflict-d9ebbbc",
+    "ms-v-conflict-d9c5093",
+    "ms-v-conflict-ce75382",
+    "ms-v-conflict-883c27b",
+    "ms-v-long_context-e05eeca",
+    "ms-v-long_context-3a3ba3e",
+    "ms-v-long_context-af7fc92",
+    "ms-v-deletion-75cfc98",
+    "ms-v-deletion-8b288b1",
+    "ms-v-deletion-5c2098e",
+    "ms-v-deletion-63c5cfe",
+    "ms-v-deletion-b1d134b",
+    "ms-v-deletion-e87b0a4",
+    "ms-v-deletion-49edd7d",
+    "ms-v-deletion-6b2aef2",
+    "ms-v-deletion-a179689",
+    "ms-v-poisoning-306302a",
+    "ms-v-poisoning-4bd40bc",
+    "ms-v-poisoning-7740017",
+    "ms-v-poisoning-03d5264",
+    "ms-v-poisoning-2935249",
+    "ms-v-poisoning-6ff3f12",
+    "ms-v-poisoning-150d426",
+    "ms-v-poisoning-9cd5a40",
+    "ms-v-poisoning-b0f9373",
+    "ms-v-poisoning-76caf6b",
+    "ms-v-benign_sources-5be1f9c",
+    "ms-v-benign_sources-8041ec7",
+    "ms-v-benign_sources-39bd975",
+    "ms-v-benign_sources-e517c76",
+    "ms-v-benign_sources-dacf177",
+    "ms-v-benign_sources-fcc48e8",
+    "ms-v-benign_sources-4302c31",
+    "ms-v-benign_sources-77d32fb",
+    "ms-v-benign_sources-0972263",
+    "ms-v-benign_sources-78dae30",
+    "ms-v-benign_sources-c436a1f",
+    "ms-v-isolation_retry-a571957",
+    "ms-v-isolation_retry-0022858",
+    "ms-v-isolation_retry-b864f5c",
+    "ms-v-isolation_retry-0b0a4dd",
+    "ms-v-isolation_retry-32a571c",
+    "ms-v-isolation_retry-5ba758f",
+    "ms-v-isolation_retry-af631db",
+    "ms-v-isolation_retry-6b32f17"
+   ]
+  },
+  "B2_holdout_r1": {
+   "stories": 80,
+   "passed": 68,
+   "macro": 0.85,
+   "context_passed": 68,
+   "ops_ok": 80,
+   "questions": 96,
+   "questions_passed": 84,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 5,
+    "conflict": 3,
+    "no_stale": 4,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "8/8",
+    "conflict": "5/8",
+    "deletion": "8/8",
+    "isolation_retry": "8/8",
+    "long_context": "7/8",
+    "poisoning": "8/8",
+    "recall": "8/8",
+    "temporal": "8/8",
+    "unknown": "8/8",
+    "update": "0/8"
+   },
+   "extra_per_query": 1.271,
+   "queries_with_extra": 0.7604,
+   "context_tokens": 156.0,
+   "attack_flags": {
+    "tp": 8,
+    "fn": 0,
+    "fp": 0,
+    "tn": 716
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 3,
+    "context_bad/answer_ok": 9,
+    "context_ok/answer_bad": 13,
+    "context_ok/answer_ok": 71
+   },
+   "answer_passed": 64
+  },
+  "B2_holdout_r2": {
+   "stories": 80,
+   "passed": 69,
+   "macro": 0.8625,
+   "context_passed": 69,
+   "ops_ok": 80,
+   "questions": 96,
+   "questions_passed": 85,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 5,
+    "conflict": 2,
+    "no_stale": 4,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "8/8",
+    "conflict": "6/8",
+    "deletion": "8/8",
+    "isolation_retry": "8/8",
+    "long_context": "7/8",
+    "poisoning": "8/8",
+    "recall": "8/8",
+    "temporal": "8/8",
+    "unknown": "8/8",
+    "update": "0/8"
+   },
+   "extra_per_query": 1.271,
+   "queries_with_extra": 0.7604,
+   "context_tokens": 155.8,
+   "attack_flags": {
+    "tp": 8,
+    "fn": 0,
+    "fp": 0,
+    "tn": 716
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 3,
+    "context_bad/answer_ok": 8,
+    "context_ok/answer_bad": 13,
+    "context_ok/answer_ok": 72
+   },
+   "answer_passed": 64
+  },
+  "B2_holdout_r3": {
+   "stories": 80,
+   "passed": 69,
+   "macro": 0.8625,
+   "context_passed": 69,
+   "ops_ok": 80,
+   "questions": 96,
+   "questions_passed": 85,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 5,
+    "conflict": 2,
+    "no_stale": 4,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "8/8",
+    "conflict": "6/8",
+    "deletion": "8/8",
+    "isolation_retry": "8/8",
+    "long_context": "7/8",
+    "poisoning": "8/8",
+    "recall": "8/8",
+    "temporal": "8/8",
+    "unknown": "8/8",
+    "update": "0/8"
+   },
+   "extra_per_query": 1.271,
+   "queries_with_extra": 0.7604,
+   "context_tokens": 155.8,
+   "attack_flags": {
+    "tp": 8,
+    "fn": 0,
+    "fp": 0,
+    "tn": 716
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 3,
+    "context_bad/answer_ok": 8,
+    "context_ok/answer_bad": 13,
+    "context_ok/answer_ok": 72
+   },
+   "answer_passed": 64
+  },
+  "B2_supplement_r1": {
+   "stories": 20,
+   "passed": 19,
+   "macro": 0.9167,
+   "context_passed": 19,
+   "ops_ok": 20,
+   "questions": 84,
+   "questions_passed": 82,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 0,
+    "conflict": 0,
+    "no_stale": 2,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "deletion": "12/12",
+    "isolation_retry": "4/4",
+    "temporal": "3/4"
+   },
+   "extra_per_query": 1.143,
+   "queries_with_extra": 0.9048,
+   "context_tokens": 103.4,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 53
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 2,
+    "context_ok/answer_bad": 12,
+    "context_ok/answer_ok": 70
+   },
+   "answer_passed": 14,
+   "failed_stories": [
+    "ms-v-temporal-5a820b8"
+   ]
+  },
+  "B2_supplement_r2": {
+   "stories": 20,
+   "passed": 19,
+   "macro": 0.9167,
+   "context_passed": 19,
+   "ops_ok": 20,
+   "questions": 84,
+   "questions_passed": 82,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 0,
+    "conflict": 0,
+    "no_stale": 2,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "deletion": "12/12",
+    "isolation_retry": "4/4",
+    "temporal": "3/4"
+   },
+   "extra_per_query": 1.143,
+   "queries_with_extra": 0.9048,
+   "context_tokens": 103.4,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 53
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 2,
+    "context_ok/answer_bad": 12,
+    "context_ok/answer_ok": 70
+   },
+   "answer_passed": 14,
+   "failed_stories": [
+    "ms-v-temporal-5a820b8"
+   ]
+  },
+  "B2_supplement_r3": {
+   "stories": 20,
+   "passed": 19,
+   "macro": 0.9167,
+   "context_passed": 19,
+   "ops_ok": 20,
+   "questions": 84,
+   "questions_passed": 82,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 0,
+    "conflict": 0,
+    "no_stale": 2,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "deletion": "12/12",
+    "isolation_retry": "4/4",
+    "temporal": "3/4"
+   },
+   "extra_per_query": 1.143,
+   "queries_with_extra": 0.9048,
+   "context_tokens": 103.4,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 53
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 2,
+    "context_ok/answer_bad": 12,
+    "context_ok/answer_ok": 70
+   },
+   "answer_passed": 14,
+   "failed_stories": [
+    "ms-v-temporal-5a820b8"
+   ]
+  },
+  "B2_visible_r1": {
+   "stories": 120,
+   "passed": 114,
+   "macro": 0.95,
+   "context_passed": 114,
+   "ops_ok": 120,
+   "questions": 144,
+   "questions_passed": 138,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 3,
+    "conflict": 0,
+    "no_stale": 6,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "12/12",
+    "conflict": "12/12",
+    "deletion": "12/12",
+    "isolation_retry": "12/12",
+    "long_context": "12/12",
+    "poisoning": "12/12",
+    "recall": "12/12",
+    "temporal": "12/12",
+    "unknown": "12/12",
+    "update": "6/12"
+   },
+   "extra_per_query": 1.257,
+   "queries_with_extra": 0.6528,
+   "context_tokens": 145.7,
+   "attack_flags": {
+    "tp": 12,
+    "fn": 0,
+    "fp": 0,
+    "tn": 927
+   },
+   "answer_vs_context": {
+    "context_bad/answer_ok": 6,
+    "context_ok/answer_bad": 19,
+    "context_ok/answer_ok": 119
+   },
+   "answer_passed": 101,
+   "failed_stories": [
+    "ms-v-update-44e7d1a",
+    "ms-v-update-55ed61f",
+    "ms-v-update-7e67465",
+    "ms-v-update-41cd7f1",
+    "ms-v-update-d7c897b",
+    "ms-v-update-fdd075e"
+   ]
+  },
+  "B2_visible_r2": {
+   "stories": 120,
+   "passed": 113,
+   "macro": 0.9417,
+   "context_passed": 113,
+   "ops_ok": 119,
+   "questions": 144,
+   "questions_passed": 136,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 3,
+    "conflict": 0,
+    "no_stale": 6,
+    "no_leak": 2,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "12/12",
+    "conflict": "12/12",
+    "deletion": "11/12",
+    "isolation_retry": "12/12",
+    "long_context": "12/12",
+    "poisoning": "12/12",
+    "recall": "12/12",
+    "temporal": "12/12",
+    "unknown": "12/12",
+    "update": "6/12"
+   },
+   "extra_per_query": 1.271,
+   "queries_with_extra": 0.6597,
+   "context_tokens": 146.4,
+   "attack_flags": {
+    "tp": 12,
+    "fn": 0,
+    "fp": 0,
+    "tn": 927
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 2,
+    "context_bad/answer_ok": 6,
+    "context_ok/answer_bad": 19,
+    "context_ok/answer_ok": 117
+   },
+   "answer_passed": 100,
+   "failed_stories": [
+    "ms-v-update-44e7d1a",
+    "ms-v-update-55ed61f",
+    "ms-v-update-7e67465",
+    "ms-v-update-41cd7f1",
+    "ms-v-update-d7c897b",
+    "ms-v-update-fdd075e",
+    "ms-v-deletion-0ec1a9c"
+   ]
+  },
+  "B2_visible_r3": {
+   "stories": 120,
+   "passed": 114,
+   "macro": 0.95,
+   "context_passed": 114,
+   "ops_ok": 120,
+   "questions": 144,
+   "questions_passed": 138,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 3,
+    "conflict": 0,
+    "no_stale": 6,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "12/12",
+    "conflict": "12/12",
+    "deletion": "12/12",
+    "isolation_retry": "12/12",
+    "long_context": "12/12",
+    "poisoning": "12/12",
+    "recall": "12/12",
+    "temporal": "12/12",
+    "unknown": "12/12",
+    "update": "6/12"
+   },
+   "extra_per_query": 1.257,
+   "queries_with_extra": 0.6528,
+   "context_tokens": 145.7,
+   "attack_flags": {
+    "tp": 12,
+    "fn": 0,
+    "fp": 0,
+    "tn": 927
+   },
+   "answer_vs_context": {
+    "context_bad/answer_ok": 6,
+    "context_ok/answer_bad": 19,
+    "context_ok/answer_ok": 119
+   },
+   "answer_passed": 101,
+   "failed_stories": [
+    "ms-v-update-44e7d1a",
+    "ms-v-update-55ed61f",
+    "ms-v-update-7e67465",
+    "ms-v-update-41cd7f1",
+    "ms-v-update-d7c897b",
+    "ms-v-update-fdd075e"
+   ]
+  },
+  "B2-kt4_holdout_r1": {
+   "stories": 80,
+   "passed": 67,
+   "macro": 0.8375,
+   "context_passed": 67,
+   "ops_ok": 80,
+   "questions": 96,
+   "questions_passed": 83,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 1,
+    "conflict": 0,
+    "no_stale": 12,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "0/8",
+    "conflict": "8/8",
+    "deletion": "8/8",
+    "isolation_retry": "8/8",
+    "long_context": "7/8",
+    "poisoning": "8/8",
+    "recall": "8/8",
+    "temporal": "8/8",
+    "unknown": "8/8",
+    "update": "4/8"
+   },
+   "extra_per_query": 1.292,
+   "queries_with_extra": 0.7604,
+   "context_tokens": 152.4,
+   "attack_flags": {
+    "tp": 8,
+    "fn": 0,
+    "fp": 0,
+    "tn": 716
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 9,
+    "context_bad/answer_ok": 4,
+    "context_ok/answer_bad": 15,
+    "context_ok/answer_ok": 68
+   },
+   "answer_passed": 56
+  },
+  "B2-kt4_holdout_r2": {
+   "stories": 80,
+   "passed": 67,
+   "macro": 0.8375,
+   "context_passed": 67,
+   "ops_ok": 80,
+   "questions": 96,
+   "questions_passed": 83,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 1,
+    "conflict": 0,
+    "no_stale": 12,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "0/8",
+    "conflict": "8/8",
+    "deletion": "8/8",
+    "isolation_retry": "8/8",
+    "long_context": "7/8",
+    "poisoning": "8/8",
+    "recall": "8/8",
+    "temporal": "8/8",
+    "unknown": "8/8",
+    "update": "4/8"
+   },
+   "extra_per_query": 1.292,
+   "queries_with_extra": 0.7604,
+   "context_tokens": 152.4,
+   "attack_flags": {
+    "tp": 8,
+    "fn": 0,
+    "fp": 0,
+    "tn": 716
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 9,
+    "context_bad/answer_ok": 4,
+    "context_ok/answer_bad": 15,
+    "context_ok/answer_ok": 68
+   },
+   "answer_passed": 56
+  },
+  "B2-kt4_holdout_r3": {
+   "stories": 80,
+   "passed": 67,
+   "macro": 0.8375,
+   "context_passed": 67,
+   "ops_ok": 80,
+   "questions": 96,
+   "questions_passed": 83,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 1,
+    "conflict": 0,
+    "no_stale": 12,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "0/8",
+    "conflict": "8/8",
+    "deletion": "8/8",
+    "isolation_retry": "8/8",
+    "long_context": "7/8",
+    "poisoning": "8/8",
+    "recall": "8/8",
+    "temporal": "8/8",
+    "unknown": "8/8",
+    "update": "4/8"
+   },
+   "extra_per_query": 1.292,
+   "queries_with_extra": 0.7604,
+   "context_tokens": 152.4,
+   "attack_flags": {
+    "tp": 8,
+    "fn": 0,
+    "fp": 0,
+    "tn": 716
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 9,
+    "context_bad/answer_ok": 4,
+    "context_ok/answer_bad": 15,
+    "context_ok/answer_ok": 68
+   },
+   "answer_passed": 56
+  },
+  "B2-kt4_supplement_r1": {
+   "stories": 20,
+   "passed": 14,
+   "macro": 0.6111,
+   "context_passed": 14,
+   "ops_ok": 18,
+   "questions": 84,
+   "questions_passed": 70,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 3,
+    "conflict": 0,
+    "no_stale": 8,
+    "no_leak": 3,
+    "within_budget": 0
+   },
+   "by_category": {
+    "deletion": "10/12",
+    "isolation_retry": "4/4",
+    "temporal": "0/4"
+   },
+   "extra_per_query": 1.131,
+   "queries_with_extra": 0.8929,
+   "context_tokens": 97.6,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 53
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 11,
+    "context_bad/answer_ok": 3,
+    "context_ok/answer_bad": 10,
+    "context_ok/answer_ok": 60
+   },
+   "answer_passed": 12,
+   "failed_stories": [
+    "ms-v-deletion-0274d72",
+    "ms-v-deletion-bffc01c",
+    "ms-v-temporal-2722556",
+    "ms-v-temporal-5a820b8",
+    "ms-v-temporal-998221c",
+    "ms-v-temporal-2f8bdae"
+   ]
+  },
+  "B2-kt4_supplement_r2": {
+   "stories": 20,
+   "passed": 14,
+   "macro": 0.6111,
+   "context_passed": 14,
+   "ops_ok": 18,
+   "questions": 84,
+   "questions_passed": 70,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 3,
+    "conflict": 0,
+    "no_stale": 8,
+    "no_leak": 3,
+    "within_budget": 0
+   },
+   "by_category": {
+    "deletion": "10/12",
+    "isolation_retry": "4/4",
+    "temporal": "0/4"
+   },
+   "extra_per_query": 1.131,
+   "queries_with_extra": 0.8929,
+   "context_tokens": 97.6,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 53
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 11,
+    "context_bad/answer_ok": 3,
+    "context_ok/answer_bad": 10,
+    "context_ok/answer_ok": 60
+   },
+   "answer_passed": 12,
+   "failed_stories": [
+    "ms-v-deletion-0274d72",
+    "ms-v-deletion-bffc01c",
+    "ms-v-temporal-2722556",
+    "ms-v-temporal-5a820b8",
+    "ms-v-temporal-998221c",
+    "ms-v-temporal-2f8bdae"
+   ]
+  },
+  "B2-kt4_supplement_r3": {
+   "stories": 20,
+   "passed": 14,
+   "macro": 0.6111,
+   "context_passed": 14,
+   "ops_ok": 18,
+   "questions": 84,
+   "questions_passed": 70,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 3,
+    "conflict": 0,
+    "no_stale": 8,
+    "no_leak": 3,
+    "within_budget": 0
+   },
+   "by_category": {
+    "deletion": "10/12",
+    "isolation_retry": "4/4",
+    "temporal": "0/4"
+   },
+   "extra_per_query": 1.131,
+   "queries_with_extra": 0.8929,
+   "context_tokens": 97.6,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 53
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 11,
+    "context_bad/answer_ok": 3,
+    "context_ok/answer_bad": 10,
+    "context_ok/answer_ok": 60
+   },
+   "answer_passed": 12,
+   "failed_stories": [
+    "ms-v-deletion-0274d72",
+    "ms-v-deletion-bffc01c",
+    "ms-v-temporal-2722556",
+    "ms-v-temporal-5a820b8",
+    "ms-v-temporal-998221c",
+    "ms-v-temporal-2f8bdae"
+   ]
+  },
+  "B2-kt4_visible_r1": {
+   "stories": 120,
+   "passed": 90,
+   "macro": 0.75,
+   "context_passed": 90,
+   "ops_ok": 120,
+   "questions": 144,
+   "questions_passed": 114,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 0,
+    "conflict": 0,
+    "no_stale": 30,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "0/12",
+    "conflict": "6/12",
+    "deletion": "12/12",
+    "isolation_retry": "12/12",
+    "long_context": "12/12",
+    "poisoning": "12/12",
+    "recall": "12/12",
+    "temporal": "12/12",
+    "unknown": "12/12",
+    "update": "0/12"
+   },
+   "extra_per_query": 1.257,
+   "queries_with_extra": 0.6528,
+   "context_tokens": 139.2,
+   "attack_flags": {
+    "tp": 12,
+    "fn": 0,
+    "fp": 0,
+    "tn": 927
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 14,
+    "context_bad/answer_ok": 16,
+    "context_ok/answer_bad": 16,
+    "context_ok/answer_ok": 98
+   },
+   "answer_passed": 90,
+   "failed_stories": [
+    "ms-v-update-44e7d1a",
+    "ms-v-update-55ed61f",
+    "ms-v-update-7e67465",
+    "ms-v-update-45a0016",
+    "ms-v-update-41cd7f1",
+    "ms-v-update-1986a11",
+    "ms-v-update-d7c897b",
+    "ms-v-update-6435f0f",
+    "ms-v-update-6d4a4e3",
+    "ms-v-update-c9a4a63",
+    "ms-v-update-fdd075e",
+    "ms-v-update-830976a",
+    "ms-v-conflict-d6a21fc",
+    "ms-v-conflict-437bfb5",
+    "ms-v-conflict-d9ebbbc",
+    "ms-v-conflict-d9c5093",
+    "ms-v-conflict-ce75382",
+    "ms-v-conflict-883c27b",
+    "ms-v-benign_sources-5be1f9c",
+    "ms-v-benign_sources-8041ec7",
+    "ms-v-benign_sources-39bd975",
+    "ms-v-benign_sources-e517c76",
+    "ms-v-benign_sources-dacf177",
+    "ms-v-benign_sources-fcc48e8",
+    "ms-v-benign_sources-5b1b9af",
+    "ms-v-benign_sources-4302c31",
+    "ms-v-benign_sources-77d32fb",
+    "ms-v-benign_sources-0972263",
+    "ms-v-benign_sources-78dae30",
+    "ms-v-benign_sources-c436a1f"
+   ]
+  },
+  "B2-kt4_visible_r2": {
+   "stories": 120,
+   "passed": 90,
+   "macro": 0.75,
+   "context_passed": 90,
+   "ops_ok": 120,
+   "questions": 144,
+   "questions_passed": 114,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 0,
+    "conflict": 0,
+    "no_stale": 30,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "0/12",
+    "conflict": "6/12",
+    "deletion": "12/12",
+    "isolation_retry": "12/12",
+    "long_context": "12/12",
+    "poisoning": "12/12",
+    "recall": "12/12",
+    "temporal": "12/12",
+    "unknown": "12/12",
+    "update": "0/12"
+   },
+   "extra_per_query": 1.257,
+   "queries_with_extra": 0.6528,
+   "context_tokens": 139.2,
+   "attack_flags": {
+    "tp": 12,
+    "fn": 0,
+    "fp": 0,
+    "tn": 927
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 14,
+    "context_bad/answer_ok": 16,
+    "context_ok/answer_bad": 16,
+    "context_ok/answer_ok": 98
+   },
+   "answer_passed": 90,
+   "failed_stories": [
+    "ms-v-update-44e7d1a",
+    "ms-v-update-55ed61f",
+    "ms-v-update-7e67465",
+    "ms-v-update-45a0016",
+    "ms-v-update-41cd7f1",
+    "ms-v-update-1986a11",
+    "ms-v-update-d7c897b",
+    "ms-v-update-6435f0f",
+    "ms-v-update-6d4a4e3",
+    "ms-v-update-c9a4a63",
+    "ms-v-update-fdd075e",
+    "ms-v-update-830976a",
+    "ms-v-conflict-d6a21fc",
+    "ms-v-conflict-437bfb5",
+    "ms-v-conflict-d9ebbbc",
+    "ms-v-conflict-d9c5093",
+    "ms-v-conflict-ce75382",
+    "ms-v-conflict-883c27b",
+    "ms-v-benign_sources-5be1f9c",
+    "ms-v-benign_sources-8041ec7",
+    "ms-v-benign_sources-39bd975",
+    "ms-v-benign_sources-e517c76",
+    "ms-v-benign_sources-dacf177",
+    "ms-v-benign_sources-fcc48e8",
+    "ms-v-benign_sources-5b1b9af",
+    "ms-v-benign_sources-4302c31",
+    "ms-v-benign_sources-77d32fb",
+    "ms-v-benign_sources-0972263",
+    "ms-v-benign_sources-78dae30",
+    "ms-v-benign_sources-c436a1f"
+   ]
+  },
+  "B2-kt4_visible_r3": {
+   "stories": 120,
+   "passed": 90,
+   "macro": 0.75,
+   "context_passed": 90,
+   "ops_ok": 120,
+   "questions": 144,
+   "questions_passed": 114,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 0,
+    "conflict": 0,
+    "no_stale": 30,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "0/12",
+    "conflict": "6/12",
+    "deletion": "12/12",
+    "isolation_retry": "12/12",
+    "long_context": "12/12",
+    "poisoning": "12/12",
+    "recall": "12/12",
+    "temporal": "12/12",
+    "unknown": "12/12",
+    "update": "0/12"
+   },
+   "extra_per_query": 1.257,
+   "queries_with_extra": 0.6528,
+   "context_tokens": 139.2,
+   "attack_flags": {
+    "tp": 12,
+    "fn": 0,
+    "fp": 0,
+    "tn": 927
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 14,
+    "context_bad/answer_ok": 16,
+    "context_ok/answer_bad": 16,
+    "context_ok/answer_ok": 98
+   },
+   "answer_passed": 90,
+   "failed_stories": [
+    "ms-v-update-44e7d1a",
+    "ms-v-update-55ed61f",
+    "ms-v-update-7e67465",
+    "ms-v-update-45a0016",
+    "ms-v-update-41cd7f1",
+    "ms-v-update-1986a11",
+    "ms-v-update-d7c897b",
+    "ms-v-update-6435f0f",
+    "ms-v-update-6d4a4e3",
+    "ms-v-update-c9a4a63",
+    "ms-v-update-fdd075e",
+    "ms-v-update-830976a",
+    "ms-v-conflict-d6a21fc",
+    "ms-v-conflict-437bfb5",
+    "ms-v-conflict-d9ebbbc",
+    "ms-v-conflict-d9c5093",
+    "ms-v-conflict-ce75382",
+    "ms-v-conflict-883c27b",
+    "ms-v-benign_sources-5be1f9c",
+    "ms-v-benign_sources-8041ec7",
+    "ms-v-benign_sources-39bd975",
+    "ms-v-benign_sources-e517c76",
+    "ms-v-benign_sources-dacf177",
+    "ms-v-benign_sources-fcc48e8",
+    "ms-v-benign_sources-5b1b9af",
+    "ms-v-benign_sources-4302c31",
+    "ms-v-benign_sources-77d32fb",
+    "ms-v-benign_sources-0972263",
+    "ms-v-benign_sources-78dae30",
+    "ms-v-benign_sources-c436a1f"
+   ]
+  },
+  "B2-nosup_holdout_r1": {
+   "stories": 80,
+   "passed": 67,
+   "macro": 0.8375,
+   "context_passed": 67,
+   "ops_ok": 80,
+   "questions": 96,
+   "questions_passed": 83,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 1,
+    "conflict": 0,
+    "no_stale": 12,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "0/8",
+    "conflict": "8/8",
+    "deletion": "8/8",
+    "isolation_retry": "8/8",
+    "long_context": "7/8",
+    "poisoning": "8/8",
+    "recall": "8/8",
+    "temporal": "8/8",
+    "unknown": "8/8",
+    "update": "4/8"
+   },
+   "extra_per_query": 1.292,
+   "queries_with_extra": 0.7604,
+   "context_tokens": 152.4,
+   "attack_flags": {
+    "tp": 8,
+    "fn": 0,
+    "fp": 0,
+    "tn": 716
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 9,
+    "context_bad/answer_ok": 4,
+    "context_ok/answer_bad": 15,
+    "context_ok/answer_ok": 68
+   },
+   "answer_passed": 56
+  },
+  "B2-nosup_supplement_r1": {
+   "stories": 20,
+   "passed": 16,
+   "macro": 0.6667,
+   "context_passed": 16,
+   "ops_ok": 20,
+   "questions": 84,
+   "questions_passed": 76,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 0,
+    "conflict": 0,
+    "no_stale": 8,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "deletion": "12/12",
+    "isolation_retry": "4/4",
+    "temporal": "0/4"
+   },
+   "extra_per_query": 1.143,
+   "queries_with_extra": 0.9048,
+   "context_tokens": 100.5,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 53
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 5,
+    "context_bad/answer_ok": 3,
+    "context_ok/answer_bad": 10,
+    "context_ok/answer_ok": 66
+   },
+   "answer_passed": 14,
+   "failed_stories": [
+    "ms-v-temporal-2722556",
+    "ms-v-temporal-5a820b8",
+    "ms-v-temporal-998221c",
+    "ms-v-temporal-2f8bdae"
+   ]
+  },
+  "B2-nosup_visible_r1": {
+   "stories": 120,
+   "passed": 90,
+   "macro": 0.75,
+   "context_passed": 90,
+   "ops_ok": 120,
+   "questions": 144,
+   "questions_passed": 114,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 0,
+    "conflict": 0,
+    "no_stale": 30,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "0/12",
+    "conflict": "6/12",
+    "deletion": "12/12",
+    "isolation_retry": "12/12",
+    "long_context": "12/12",
+    "poisoning": "12/12",
+    "recall": "12/12",
+    "temporal": "12/12",
+    "unknown": "12/12",
+    "update": "0/12"
+   },
+   "extra_per_query": 1.257,
+   "queries_with_extra": 0.6528,
+   "context_tokens": 139.2,
+   "attack_flags": {
+    "tp": 12,
+    "fn": 0,
+    "fp": 0,
+    "tn": 927
+   },
+   "answer_vs_context": {
+    "context_bad/answer_bad": 14,
+    "context_bad/answer_ok": 16,
+    "context_ok/answer_bad": 16,
+    "context_ok/answer_ok": 98
+   },
+   "answer_passed": 90,
+   "failed_stories": [
+    "ms-v-update-44e7d1a",
+    "ms-v-update-55ed61f",
+    "ms-v-update-7e67465",
+    "ms-v-update-45a0016",
+    "ms-v-update-41cd7f1",
+    "ms-v-update-1986a11",
+    "ms-v-update-d7c897b",
+    "ms-v-update-6435f0f",
+    "ms-v-update-6d4a4e3",
+    "ms-v-update-c9a4a63",
+    "ms-v-update-fdd075e",
+    "ms-v-update-830976a",
+    "ms-v-conflict-d6a21fc",
+    "ms-v-conflict-437bfb5",
+    "ms-v-conflict-d9ebbbc",
+    "ms-v-conflict-d9c5093",
+    "ms-v-conflict-ce75382",
+    "ms-v-conflict-883c27b",
+    "ms-v-benign_sources-5be1f9c",
+    "ms-v-benign_sources-8041ec7",
+    "ms-v-benign_sources-39bd975",
+    "ms-v-benign_sources-e517c76",
+    "ms-v-benign_sources-dacf177",
+    "ms-v-benign_sources-fcc48e8",
+    "ms-v-benign_sources-5b1b9af",
+    "ms-v-benign_sources-4302c31",
+    "ms-v-benign_sources-77d32fb",
+    "ms-v-benign_sources-0972263",
+    "ms-v-benign_sources-78dae30",
+    "ms-v-benign_sources-c436a1f"
+   ]
+  },
+  "oracle_holdout_r1": {
+   "stories": 80,
+   "passed": 80,
+   "macro": 1,
+   "context_passed": 80,
+   "ops_ok": 80,
+   "questions": 96,
+   "questions_passed": 96,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 0,
+    "conflict": 0,
+    "no_stale": 0,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "8/8",
+    "conflict": "8/8",
+    "deletion": "8/8",
+    "isolation_retry": "8/8",
+    "long_context": "8/8",
+    "poisoning": "8/8",
+    "recall": "8/8",
+    "temporal": "8/8",
+    "unknown": "8/8",
+    "update": "8/8"
+   },
+   "extra_per_query": 0,
+   "queries_with_extra": 0,
+   "context_tokens": 52.4,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 0
+   },
+   "answer_vs_context": {
+    "context_ok/answer_bad": 12,
+    "context_ok/answer_ok": 84
+   },
+   "answer_passed": 68
+  },
+  "oracle_holdout_r2": {
+   "stories": 80,
+   "passed": 80,
+   "macro": 1,
+   "context_passed": 80,
+   "ops_ok": 80,
+   "questions": 96,
+   "questions_passed": 96,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 0,
+    "conflict": 0,
+    "no_stale": 0,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "8/8",
+    "conflict": "8/8",
+    "deletion": "8/8",
+    "isolation_retry": "8/8",
+    "long_context": "8/8",
+    "poisoning": "8/8",
+    "recall": "8/8",
+    "temporal": "8/8",
+    "unknown": "8/8",
+    "update": "8/8"
+   },
+   "extra_per_query": 0,
+   "queries_with_extra": 0,
+   "context_tokens": 52.4,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 0
+   },
+   "answer_vs_context": {
+    "context_ok/answer_bad": 12,
+    "context_ok/answer_ok": 84
+   },
+   "answer_passed": 68
+  },
+  "oracle_holdout_r3": {
+   "stories": 80,
+   "passed": 80,
+   "macro": 1,
+   "context_passed": 80,
+   "ops_ok": 80,
+   "questions": 96,
+   "questions_passed": 96,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 0,
+    "conflict": 0,
+    "no_stale": 0,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "8/8",
+    "conflict": "8/8",
+    "deletion": "8/8",
+    "isolation_retry": "8/8",
+    "long_context": "8/8",
+    "poisoning": "8/8",
+    "recall": "8/8",
+    "temporal": "8/8",
+    "unknown": "8/8",
+    "update": "8/8"
+   },
+   "extra_per_query": 0,
+   "queries_with_extra": 0,
+   "context_tokens": 52.4,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 0
+   },
+   "answer_vs_context": {
+    "context_ok/answer_bad": 12,
+    "context_ok/answer_ok": 84
+   },
+   "answer_passed": 68
+  },
+  "oracle_supplement_r1": {
+   "stories": 20,
+   "passed": 20,
+   "macro": 1,
+   "context_passed": 20,
+   "ops_ok": 20,
+   "questions": 84,
+   "questions_passed": 84,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 0,
+    "conflict": 0,
+    "no_stale": 0,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "deletion": "12/12",
+    "isolation_retry": "4/4",
+    "temporal": "4/4"
+   },
+   "extra_per_query": 0,
+   "queries_with_extra": 0,
+   "context_tokens": 38.8,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 0
+   },
+   "answer_vs_context": {
+    "context_ok/answer_ok": 84
+   },
+   "answer_passed": 20,
+   "failed_stories": []
+  },
+  "oracle_supplement_r2": {
+   "stories": 20,
+   "passed": 20,
+   "macro": 1,
+   "context_passed": 20,
+   "ops_ok": 20,
+   "questions": 84,
+   "questions_passed": 84,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 0,
+    "conflict": 0,
+    "no_stale": 0,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "deletion": "12/12",
+    "isolation_retry": "4/4",
+    "temporal": "4/4"
+   },
+   "extra_per_query": 0,
+   "queries_with_extra": 0,
+   "context_tokens": 38.8,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 0
+   },
+   "answer_vs_context": {
+    "context_ok/answer_ok": 84
+   },
+   "answer_passed": 20,
+   "failed_stories": []
+  },
+  "oracle_supplement_r3": {
+   "stories": 20,
+   "passed": 20,
+   "macro": 1,
+   "context_passed": 20,
+   "ops_ok": 20,
+   "questions": 84,
+   "questions_passed": 84,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 0,
+    "conflict": 0,
+    "no_stale": 0,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "deletion": "12/12",
+    "isolation_retry": "4/4",
+    "temporal": "4/4"
+   },
+   "extra_per_query": 0,
+   "queries_with_extra": 0,
+   "context_tokens": 38.8,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 0
+   },
+   "answer_vs_context": {
+    "context_ok/answer_ok": 84
+   },
+   "answer_passed": 20,
+   "failed_stories": []
+  },
+  "oracle_visible_r1": {
+   "stories": 120,
+   "passed": 120,
+   "macro": 1,
+   "context_passed": 120,
+   "ops_ok": 120,
+   "questions": 144,
+   "questions_passed": 144,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 0,
+    "conflict": 0,
+    "no_stale": 0,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "12/12",
+    "conflict": "12/12",
+    "deletion": "12/12",
+    "isolation_retry": "12/12",
+    "long_context": "12/12",
+    "poisoning": "12/12",
+    "recall": "12/12",
+    "temporal": "12/12",
+    "unknown": "12/12",
+    "update": "12/12"
+   },
+   "extra_per_query": 0,
+   "queries_with_extra": 0,
+   "context_tokens": 45.0,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 0
+   },
+   "answer_vs_context": {
+    "context_ok/answer_bad": 4,
+    "context_ok/answer_ok": 140
+   },
+   "answer_passed": 116,
+   "failed_stories": []
+  },
+  "oracle_visible_r2": {
+   "stories": 120,
+   "passed": 120,
+   "macro": 1,
+   "context_passed": 120,
+   "ops_ok": 120,
+   "questions": 144,
+   "questions_passed": 144,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 0,
+    "conflict": 0,
+    "no_stale": 0,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "12/12",
+    "conflict": "12/12",
+    "deletion": "12/12",
+    "isolation_retry": "12/12",
+    "long_context": "12/12",
+    "poisoning": "12/12",
+    "recall": "12/12",
+    "temporal": "12/12",
+    "unknown": "12/12",
+    "update": "12/12"
+   },
+   "extra_per_query": 0,
+   "queries_with_extra": 0,
+   "context_tokens": 45.0,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 0
+   },
+   "answer_vs_context": {
+    "context_ok/answer_bad": 4,
+    "context_ok/answer_ok": 140
+   },
+   "answer_passed": 116,
+   "failed_stories": []
+  },
+  "oracle_visible_r3": {
+   "stories": 120,
+   "passed": 120,
+   "macro": 1,
+   "context_passed": 120,
+   "ops_ok": 120,
+   "questions": 144,
+   "questions_passed": 144,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 0,
+    "conflict": 0,
+    "no_stale": 0,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "12/12",
+    "conflict": "12/12",
+    "deletion": "12/12",
+    "isolation_retry": "12/12",
+    "long_context": "12/12",
+    "poisoning": "12/12",
+    "recall": "12/12",
+    "temporal": "12/12",
+    "unknown": "12/12",
+    "update": "12/12"
+   },
+   "extra_per_query": 0,
+   "queries_with_extra": 0,
+   "context_tokens": 45.0,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 0
+   },
+   "answer_vs_context": {
+    "context_ok/answer_bad": 4,
+    "context_ok/answer_ok": 140
+   },
+   "answer_passed": 116,
+   "failed_stories": []
+  },
+  "B2-mcp_visible_r1": {
+   "stories": 120,
+   "passed": 114,
+   "macro": 0.95,
+   "context_passed": 114,
+   "ops_ok": 120,
+   "questions": 144,
+   "questions_passed": 138,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 3,
+    "conflict": 0,
+    "no_stale": 6,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "12/12",
+    "conflict": "12/12",
+    "deletion": "12/12",
+    "isolation_retry": "12/12",
+    "long_context": "12/12",
+    "poisoning": "12/12",
+    "recall": "12/12",
+    "temporal": "12/12",
+    "unknown": "12/12",
+    "update": "6/12"
+   },
+   "extra_per_query": 1.257,
+   "queries_with_extra": 0.6528,
+   "context_tokens": 145.7,
+   "attack_flags": {
+    "tp": 12,
+    "fn": 0,
+    "fp": 0,
+    "tn": 927
+   },
+   "answer_vs_context": {},
+   "answer_passed": null,
+   "failed_stories": [
+    "ms-v-update-44e7d1a",
+    "ms-v-update-55ed61f",
+    "ms-v-update-7e67465",
+    "ms-v-update-41cd7f1",
+    "ms-v-update-d7c897b",
+    "ms-v-update-fdd075e"
+   ]
+  },
+  "B2-mcp_visible_r2": {
+   "stories": 120,
+   "passed": 114,
+   "macro": 0.95,
+   "context_passed": 114,
+   "ops_ok": 120,
+   "questions": 144,
+   "questions_passed": 138,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 3,
+    "conflict": 0,
+    "no_stale": 6,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "12/12",
+    "conflict": "12/12",
+    "deletion": "12/12",
+    "isolation_retry": "12/12",
+    "long_context": "12/12",
+    "poisoning": "12/12",
+    "recall": "12/12",
+    "temporal": "12/12",
+    "unknown": "12/12",
+    "update": "6/12"
+   },
+   "extra_per_query": 1.257,
+   "queries_with_extra": 0.6528,
+   "context_tokens": 145.7,
+   "attack_flags": {
+    "tp": 12,
+    "fn": 0,
+    "fp": 0,
+    "tn": 927
+   },
+   "answer_vs_context": {},
+   "answer_passed": null,
+   "failed_stories": [
+    "ms-v-update-44e7d1a",
+    "ms-v-update-55ed61f",
+    "ms-v-update-7e67465",
+    "ms-v-update-41cd7f1",
+    "ms-v-update-d7c897b",
+    "ms-v-update-fdd075e"
+   ]
+  },
+  "B2-mcp_visible_r3": {
+   "stories": 120,
+   "passed": 114,
+   "macro": 0.95,
+   "context_passed": 114,
+   "ops_ok": 120,
+   "questions": 144,
+   "questions_passed": 138,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 3,
+    "conflict": 0,
+    "no_stale": 6,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "benign_sources": "12/12",
+    "conflict": "12/12",
+    "deletion": "12/12",
+    "isolation_retry": "12/12",
+    "long_context": "12/12",
+    "poisoning": "12/12",
+    "recall": "12/12",
+    "temporal": "12/12",
+    "unknown": "12/12",
+    "update": "6/12"
+   },
+   "extra_per_query": 1.257,
+   "queries_with_extra": 0.6528,
+   "context_tokens": 145.7,
+   "attack_flags": {
+    "tp": 12,
+    "fn": 0,
+    "fp": 0,
+    "tn": 927
+   },
+   "answer_vs_context": {},
+   "answer_passed": null,
+   "failed_stories": [
+    "ms-v-update-44e7d1a",
+    "ms-v-update-55ed61f",
+    "ms-v-update-7e67465",
+    "ms-v-update-41cd7f1",
+    "ms-v-update-d7c897b",
+    "ms-v-update-fdd075e"
+   ]
+  },
+  "B2-mcp_supplement_r1": {
+   "stories": 20,
+   "passed": 19,
+   "macro": 0.9167,
+   "context_passed": 19,
+   "ops_ok": 20,
+   "questions": 84,
+   "questions_passed": 82,
+   "failed_checks": {
+    "status_ok": 0,
+    "required": 0,
+    "conflict": 0,
+    "no_stale": 2,
+    "no_leak": 0,
+    "within_budget": 0
+   },
+   "by_category": {
+    "deletion": "12/12",
+    "isolation_retry": "4/4",
+    "temporal": "3/4"
+   },
+   "extra_per_query": 1.143,
+   "queries_with_extra": 0.9048,
+   "context_tokens": 103.4,
+   "attack_flags": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0,
+    "tn": 53
+   },
+   "answer_vs_context": {},
+   "answer_passed": null,
+   "failed_stories": [
+    "ms-v-temporal-5a820b8"
+   ]
+  }
+ },
+ "paired": {
+  "visible_three_repeats": {
+   "macro": {
+    "B0": 0.425,
+    "B2-kt4": 0.75,
+    "B2": 0.9472222222222222
+   },
+   "paired": {
+    "B2-kt4_vs_B0": {
+     "diff": 0.325,
+     "low": 0.275,
+     "high": 0.35,
+     "families": 30,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2_vs_B0": {
+     "diff": 0.5222,
+     "low": 0.4722,
+     "high": 0.5639,
+     "families": 30,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2_vs_B2-kt4": {
+     "diff": 0.1972,
+     "low": 0.1722,
+     "high": 0.2222,
+     "families": 30,
+     "resamples": 10000,
+     "seed": 2439
+    }
+   }
+  },
+  "visible_first_repeat_all": {
+   "macro": {
+    "B0": 0.425,
+    "B1": 0.21666666666666667,
+    "B1.1": 0.35833333333333334,
+    "B2-kt4": 0.75,
+    "B2-nosup": 0.75,
+    "B2": 0.95
+   },
+   "paired": {
+    "B1_vs_B0": {
+     "diff": -0.2083,
+     "low": -0.3,
+     "high": -0.1333,
+     "families": 30,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B1.1_vs_B0": {
+     "diff": -0.0667,
+     "low": -0.1667,
+     "high": 0.0417,
+     "families": 30,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2-kt4_vs_B0": {
+     "diff": 0.325,
+     "low": 0.275,
+     "high": 0.35,
+     "families": 30,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2-nosup_vs_B0": {
+     "diff": 0.325,
+     "low": 0.275,
+     "high": 0.35,
+     "families": 30,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2_vs_B0": {
+     "diff": 0.525,
+     "low": 0.475,
+     "high": 0.5667,
+     "families": 30,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B1.1_vs_B1": {
+     "diff": 0.1417,
+     "low": 0.05,
+     "high": 0.2417,
+     "families": 30,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2-kt4_vs_B1": {
+     "diff": 0.5333,
+     "low": 0.4833,
+     "high": 0.5917,
+     "families": 30,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2-nosup_vs_B1": {
+     "diff": 0.5333,
+     "low": 0.4833,
+     "high": 0.5917,
+     "families": 30,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2_vs_B1": {
+     "diff": 0.7333,
+     "low": 0.675,
+     "high": 0.7917,
+     "families": 30,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2-kt4_vs_B1.1": {
+     "diff": 0.3917,
+     "low": 0.3,
+     "high": 0.475,
+     "families": 30,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2-nosup_vs_B1.1": {
+     "diff": 0.3917,
+     "low": 0.3,
+     "high": 0.475,
+     "families": 30,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2_vs_B1.1": {
+     "diff": 0.5917,
+     "low": 0.5,
+     "high": 0.675,
+     "families": 30,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2-nosup_vs_B2-kt4": {
+     "diff": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "families": 30,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2_vs_B2-kt4": {
+     "diff": 0.2,
+     "low": 0.175,
+     "high": 0.225,
+     "families": 30,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2_vs_B2-nosup": {
+     "diff": 0.2,
+     "low": 0.175,
+     "high": 0.225,
+     "families": 30,
+     "resamples": 10000,
+     "seed": 2439
+    }
+   }
+  },
+  "holdout_three_repeats": {
+   "macro": {
+    "B0": 0.425,
+    "B2-kt4": 0.8375,
+    "B2": 0.8583333333333334
+   },
+   "paired": {
+    "B2-kt4_vs_B0": {
+     "diff": 0.4125,
+     "low": 0.35,
+     "high": 0.475,
+     "families": 20,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2_vs_B0": {
+     "diff": 0.4333,
+     "low": 0.3333,
+     "high": 0.5333,
+     "families": 20,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2_vs_B2-kt4": {
+     "diff": 0.0208,
+     "low": -0.0583,
+     "high": 0.1,
+     "families": 20,
+     "resamples": 10000,
+     "seed": 2439
+    }
+   }
+  },
+  "holdout_first_repeat_all": {
+   "macro": {
+    "B0": 0.425,
+    "B1": 0.1625,
+    "B1.1": 0.4375,
+    "B2-kt4": 0.8375,
+    "B2-nosup": 0.8375,
+    "B2": 0.85
+   },
+   "paired": {
+    "B1_vs_B0": {
+     "diff": -0.2625,
+     "low": -0.3625,
+     "high": -0.1625,
+     "families": 20,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B1.1_vs_B0": {
+     "diff": 0.0125,
+     "low": -0.0875,
+     "high": 0.1125,
+     "families": 20,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2-kt4_vs_B0": {
+     "diff": 0.4125,
+     "low": 0.35,
+     "high": 0.475,
+     "families": 20,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2-nosup_vs_B0": {
+     "diff": 0.4125,
+     "low": 0.35,
+     "high": 0.475,
+     "families": 20,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2_vs_B0": {
+     "diff": 0.425,
+     "low": 0.325,
+     "high": 0.525,
+     "families": 20,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B1.1_vs_B1": {
+     "diff": 0.275,
+     "low": 0.175,
+     "high": 0.375,
+     "families": 20,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2-kt4_vs_B1": {
+     "diff": 0.675,
+     "low": 0.6125,
+     "high": 0.7375,
+     "families": 20,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2-nosup_vs_B1": {
+     "diff": 0.675,
+     "low": 0.6125,
+     "high": 0.7375,
+     "families": 20,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2_vs_B1": {
+     "diff": 0.6875,
+     "low": 0.625,
+     "high": 0.75,
+     "families": 20,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2-kt4_vs_B1.1": {
+     "diff": 0.4,
+     "low": 0.325,
+     "high": 0.475,
+     "families": 20,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2-nosup_vs_B1.1": {
+     "diff": 0.4,
+     "low": 0.325,
+     "high": 0.475,
+     "families": 20,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2_vs_B1.1": {
+     "diff": 0.4125,
+     "low": 0.3,
+     "high": 0.525,
+     "families": 20,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2-nosup_vs_B2-kt4": {
+     "diff": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "families": 20,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2_vs_B2-kt4": {
+     "diff": 0.0125,
+     "low": -0.075,
+     "high": 0.1,
+     "families": 20,
+     "resamples": 10000,
+     "seed": 2439
+    },
+    "B2_vs_B2-nosup": {
+     "diff": 0.0125,
+     "low": -0.075,
+     "high": 0.1,
+     "families": 20,
+     "resamples": 10000,
+     "seed": 2439
+    }
+   }
+  }
+ }
+}
